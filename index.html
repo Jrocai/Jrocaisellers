@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>JROC AI Sellers & Resellers Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              jbg: { 900: '#0b0c0f', 800: '#13141a', 700: '#1e1f28', 600: '#1a1b24' },
+              jgold: { 400: '#d4af37', 500: '#c9a22e', 600: '#b8922a', 200: 'rgba(212,175,55,0.15)', 100: 'rgba(212,175,55,0.08)', 50: 'rgba(212,175,55,0.04)' },
+              jbright: { 400: '#f5c842' },
+              jpurple: { 400: '#9b59b6', 500: '#8e44ad', 200: 'rgba(155,89,182,0.15)' },
+              jgreen: { 400: '#00e676', 500: '#00c853', 200: 'rgba(0,230,118,0.15)' },
+              jorange: { 400: '#ff6d00', 200: 'rgba(255,109,0,0.15)' },
+              jred: { 400: '#f44336', 200: 'rgba(244,67,54,0.15)' },
+              jyellow: { 400: '#fbbf24', 200: 'rgba(251,191,36,0.15)' },
+              jtext: { 100: '#f0e6c8', 400: '#8a8090', 600: '#5a5466' },
+            },
+            fontFamily: { sans: ['Inter', 'sans-serif'] },
+          },
+        },
+      };
+    </script>
+    <style>
+      *{margin:0;padding:0;box-sizing:border-box}
+      body{background:#0b0c0f;color:#f0e6c8;font-family:'Inter',sans-serif;overflow-x:hidden;padding-top:64px}
+      ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#13141a}::-webkit-scrollbar-thumb{background:#1e1f28;border-radius:3px}
+      h1,h2,h3{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:700;color:#f0e6c8}
+      .glass{background:rgba(19,20,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,0.1)}
+      .glass-card{background:rgba(19,20,26,0.9);border:1px solid rgba(212,175,55,0.12);border-radius:1rem;transition:transform .25s,box-shadow .25s;overflow:hidden;word-break:break-word;display:flex;flex-direction:column}
+      .glass-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(212,175,55,0.08)}
+      .glass-card-static{background:rgba(19,20,26,0.9);border:1px solid rgba(212,175,55,0.12);border-radius:1rem;overflow:hidden;word-break:break-word}
+      .glow-gold{box-shadow:0 0 20px rgba(212,175,55,0.2)}
+      .gradient-btn{background:linear-gradient(135deg,#d4af37,#f5c842);color:#0b0c0f;border:none;border-radius:.75rem;font-weight:700;cursor:pointer;transition:all .25s}
+      .gradient-btn:hover{box-shadow:0 0 20px rgba(212,175,55,0.4);transform:translateY(-1px)}
+      .gradient-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+      .gradient-text{background:linear-gradient(135deg,#d4af37,#f5c842);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+      .nav-link{position:relative;color:#8a8090;font-size:.8125rem;font-weight:500;padding:.5rem 0;transition:color .2s;cursor:pointer;white-space:nowrap}
+      .nav-link:hover,.nav-link.active{color:#d4af37}
+      .nav-link.active::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,#d4af37,#f5c842);border-radius:1px}
+      .page{display:none;opacity:0;transition:opacity .3s ease}.page.active{display:block;opacity:1}
+      .stat-card{min-height:100px}
+      @keyframes float-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+      .anim-in{animation:float-in .4s ease both}
+      @keyframes pulse-glow{0%,100%{box-shadow:0 0 12px rgba(212,175,55,0.2)}50%{box-shadow:0 0 24px rgba(212,175,55,0.4)}}
+      .pulse-btn{animation:pulse-glow 2s ease-in-out infinite}
+      .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+      .particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+      .particle{position:absolute;width:3px;height:3px;background:rgba(212,175,55,0.3);border-radius:50%;animation:drift 8s linear infinite}
+      @keyframes drift{0%{transform:translateY(100vh) translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(-10vh) translateX(30px);opacity:0}}
+      .tab-filter{padding:.5rem 1rem;border-radius:.5rem;font-size:.8125rem;font-weight:500;color:#8a8090;cursor:pointer;transition:all .2s;background:transparent;border:none}
+      .tab-filter:hover,.tab-filter.active{color:#d4af37;background:rgba(212,175,55,0.1)}
+      .sidebar-link{display:flex;align-items:center;gap:.75rem;padding:.625rem 1rem;border-radius:.75rem;color:#8a8090;font-size:.875rem;font-weight:500;cursor:pointer;transition:all .2s}
+      .sidebar-link:hover,.sidebar-link.active{background:rgba(212,175,55,0.1);color:#d4af37}
+      .ai-loading{display:inline-flex;gap:4px;align-items:center}.ai-loading span{width:6px;height:6px;background:#d4af37;border-radius:50%;animation:ai-bounce 1s ease-in-out infinite}
+      .ai-loading span:nth-child(2){animation-delay:.15s}.ai-loading span:nth-child(3){animation-delay:.3s}
+      @keyframes ai-bounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+      .progress-bar-anim{transition:width 1s ease-in-out}
+      .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:10000;display:flex;align-items:center;justify-content:center}
+      .modal-content{background:#13141a;border:1px solid rgba(212,175,55,0.15);border-radius:1rem;max-width:min(600px,95vw);width:95%;max-height:90vh;overflow-y:auto;padding:1.5rem}
+      input,select,textarea{background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.3);border-radius:.625rem;color:#f0e6c8;padding:.75rem 1rem;font-family:'Inter',sans-serif;font-size:.875rem;transition:border-color .2s,box-shadow .2s;width:100%;box-sizing:border-box}
+      input:focus,select:focus,textarea:focus{outline:none;border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,0.15)}
+      select option{background:#13141a;color:#f0e6c8}
+      .empty-state{background:rgba(212,175,55,0.04);border:2px dashed rgba(212,175,55,0.3);border-radius:1rem;padding:3rem 1.5rem;text-align:center}
+      .toast{position:fixed;top:5rem;right:1.5rem;padding:.75rem 1.25rem;border-radius:.75rem;font-size:.875rem;font-weight:500;z-index:20000;animation:toast-in .3s ease;display:flex;align-items:center;gap:.5rem;max-width:340px}
+      @keyframes toast-in{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+      .health-bar{height:8px;border-radius:4px;background:rgba(255,255,255,0.06);overflow:hidden}
+      .health-bar-fill{height:100%;border-radius:4px;transition:width 1.5s ease}
+      .mega-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:600px;max-width:90vw;background:rgba(19,20,26,0.98);backdrop-filter:blur(20px);border:1px solid rgba(212,175,55,0.12);border-radius:1rem;padding:1.5rem;opacity:0;visibility:hidden;transition:all .2s ease;pointer-events:none;z-index:60;overflow:hidden}
+      .mega-dropdown.small{min-width:240px}
+      .nav-item-mega:hover .mega-dropdown{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(4px)}
+      .mega-col-title{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#5a5466;margin-bottom:.75rem}
+      .mega-link{display:block;padding:.375rem 0;font-size:.8125rem;color:#8a8090;cursor:pointer;transition:color .15s}.mega-link:hover{color:#d4af37}
+      .chat-fab{position:fixed;bottom:1.5rem;right:1.5rem;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#f5c842);color:#0b0c0f;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9995;border:none;box-shadow:0 4px 20px rgba(212,175,55,0.4);transition:transform .2s}
+      .chat-fab:hover{transform:scale(1.1)}
+      .chat-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#f44336;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+      .chat-panel{position:fixed;bottom:5rem;right:1.5rem;width:min(380px,calc(100vw - 2rem));height:min(520px,70vh);background:#13141a;border:1px solid rgba(212,175,55,0.2);border-radius:1.25rem;z-index:9996;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.5);transform:translateY(16px);opacity:0;transition:all .3s ease;pointer-events:none}
+      .chat-panel.open{transform:translateY(0);opacity:1;pointer-events:auto}
+      .chat-msg{max-width:85%;padding:.625rem .875rem;border-radius:.875rem;font-size:.8125rem;line-height:1.5;word-wrap:break-word}
+      .chat-msg.bot{background:rgba(212,175,55,0.08);border-left:3px solid #d4af37;align-self:flex-start}
+      .chat-msg.user{background:rgba(212,175,55,0.15);align-self:flex-end}
+      .back-to-top{position:fixed;bottom:1.5rem;left:1.5rem;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#f5c842);color:#0b0c0f;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .3s;z-index:90;border:none}
+      .back-to-top.visible{opacity:1}
+      .mobile-tab-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:#13141a;border-top:1px solid rgba(212,175,55,0.15);z-index:999;height:60px;padding:0 0 env(safe-area-inset-bottom,0)}
+      .mobile-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#5a5466;font-size:.625rem;font-weight:500;cursor:pointer;border:none;background:none;transition:color .2s}
+      .mobile-tab.active{color:#d4af37}
+      .notif-dropdown{position:absolute;top:100%;right:0;width:min(340px,90vw);background:#13141a;border:1px solid rgba(212,175,55,0.15);border-radius:1rem;z-index:70;max-height:460px;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,0.5);display:none}
+      .notif-dropdown.open{display:block}
+      .notif-item{display:flex;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid rgba(212,175,55,0.06);cursor:pointer;transition:background .15s}
+      .notif-item:hover{background:rgba(212,175,55,0.05)}
+      .notif-item.unread{border-left:3px solid #d4af37}
+      .splash-screen{position:fixed;inset:0;background:#0b0c0f;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease}
+      .splash-screen.fade-out{opacity:0;pointer-events:none}
+      @keyframes splash-pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 15px rgba(212,175,55,0.4))}50%{transform:scale(1.05);filter:drop-shadow(0 0 25px rgba(212,175,55,0.6))}}
+      .splash-logo{animation:splash-pulse 1.2s ease-in-out infinite}
+      .splash-bar{width:200px;height:3px;background:rgba(212,175,55,0.15);border-radius:2px;overflow:hidden;margin-top:2rem}
+      .splash-bar-fill{height:100%;background:linear-gradient(90deg,#d4af37,#f5c842);border-radius:2px;animation:splash-fill 1.5s ease-in-out forwards}
+      @keyframes splash-fill{from{width:0}to{width:100%}}
+      @keyframes pulse-live{0%,100%{opacity:1}50%{opacity:.4}}.live-dot{animation:pulse-live 1.5s ease-in-out infinite}
+      .status-active{background:rgba(0,230,118,0.15);color:#00e676}
+      .status-paid{background:rgba(0,230,118,0.15);color:#00e676}
+      .more-sheet{position:fixed;bottom:0;left:0;right:0;background:#13141a;border-top-left-radius:1.5rem;border-top-right-radius:1.5rem;z-index:1000;transform:translateY(100%);transition:transform .3s ease;max-height:70vh;overflow-y:auto;border:1px solid rgba(212,175,55,0.15);border-bottom:none}
+      .more-sheet.open{transform:translateY(0)}
+      .more-sheet-handle{width:40px;height:4px;background:rgba(212,175,55,0.3);border-radius:2px;margin:12px auto}
+      .more-sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;display:none}
+      .more-sheet-overlay.open{display:block}
+      .dashboard-sidebar{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;flex-shrink:0}
+      .pnl-row{display:flex;justify-content:space-between;padding:.5rem 0;font-size:.875rem}
+      .pnl-row.header{border-bottom:2px solid rgba(212,175,55,0.3);font-weight:700;text-transform:uppercase;font-size:.75rem;color:#8a8090;letter-spacing:.05em}
+      .pnl-row.total{border-top:2px solid rgba(212,175,55,0.3);font-weight:800;font-size:1rem;padding-top:.75rem;margin-top:.5rem}
+      .pnl-row.subtotal{border-top:1px solid rgba(212,175,55,0.15);font-weight:700}
+      .script-section{border-left:3px solid rgba(212,175,55,0.3);padding-left:1rem;margin-bottom:1rem}
+      .script-section-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#8a8090;margin-bottom:.5rem}
+      .role-check{color:#00e676}.role-x{color:#5a5466}
+      @keyframes bar-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+      .bar-anim{animation:bar-grow .8s ease-out both;transform-origin:bottom}
+      @media print{
+        body{background:#fff!important;color:#000!important;padding-top:0!important}
+        nav,.mobile-tab-bar,.chat-fab,.chat-panel,.back-to-top,.more-sheet,.more-sheet-overlay,footer,.tab-filter-bar,.no-print{display:none!important}
+        .glass-card-static,.glass-card{background:#fff!important;border-color:#ddd!important;color:#000!important}
+        .gradient-text{-webkit-text-fill-color:#000!important;color:#000!important}
+        .text-jtext-400,.text-jtext-600{color:#555!important}
+        .text-jgreen-400{color:#0a0!important}.text-jred-400{color:#c00!important}.text-jgold-400{color:#886600!important}
+      }
+      @media(max-width:767px){
+        body{padding-bottom:80px}
+        .mobile-tab-bar{display:flex}
+        .chat-fab{bottom:75px;right:1rem;width:50px;height:50px}
+        .chat-panel{bottom:8.5rem;right:.5rem;left:.5rem;width:auto}
+        .back-to-top{bottom:75px;left:1rem}
+        .dashboard-sidebar{display:none!important}
+        .dashboard-sidebar.mobile-open{display:block!important;position:fixed;inset:0;z-index:50;background:#0b0c0f;padding:1.5rem;height:100vh}
+      }
+      @media(max-width:1023px){.mega-dropdown{min-width:min(90vw,500px);left:0;transform:none}.nav-item-mega:hover .mega-dropdown{transform:translateY(4px)}}
+      @media(max-width:479px){.grid-2col-mobile{grid-template-columns:1fr!important}}
+    </style>
+  </head>
+  <body data-id="0">
+    <app-icon data-id="1" hidden data-icon="cpu" data-palette="Yellow"></app-icon>
+    <app-disclaimer data-id="2" intent="tax"></app-disclaimer>
+
+    <!-- SPLASH -->
+    <div data-id="3" id="splash-screen" class="splash-screen">
+      <svg data-id="4" class="splash-logo" width="100" height="100" viewBox="0 0 64 64" fill="none">
+        <polygon data-id="5" points="32,2 59.7,17 59.7,47 32,62 4.3,47 4.3,17" fill="none" stroke="url(#splG)" stroke-width="2"/>
+        <text data-id="6" x="32" y="38" text-anchor="middle" fill="url(#splG)" font-size="22" font-weight="800" font-family="Inter">JR</text>
+        <defs data-id="7"><linearGradient data-id="8" id="splG" x1="0" y1="0" x2="64" y2="64"><stop data-id="9" offset="0%" stop-color="#d4af37"/><stop data-id="10" offset="100%" stop-color="#f5c842"/></linearGradient></defs>
+      </svg>
+      <div data-id="11" style="background:linear-gradient(135deg,#d4af37,#f5c842);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.5rem;font-weight:800;margin-top:1rem;">JROC AI</div>
+      <div data-id="12" style="color:#8a8090;font-size:.8125rem;margin-top:.5rem">Loading your empire...</div>
+      <div data-id="13" class="splash-bar"><div data-id="14" class="splash-bar-fill"></div></div>
+    </div>
+
+    <!-- ONBOARDING MODAL -->
+    <div data-id="15" id="onboarding-modal" class="modal-overlay hidden">
+      <div data-id="16" class="modal-content" style="max-width:min(500px,95vw)">
+        <div data-id="17" class="text-center mb-6">
+          <div data-id="18" class="text-3xl mb-2">👑</div>
+          <h2 data-id="19" class="text-xl font-extrabold gradient-text">Welcome to JROC AI!</h2>
+          <p data-id="20" class="text-sm text-jtext-400 mt-1">Let's set up your account.</p>
+        </div>
+        <div data-id="21" class="space-y-3">
+          <div data-id="22"><label data-id="23" class="text-xs text-jtext-400 font-medium block mb-1">Full Name</label><input data-id="24" type="text" id="ob-name" placeholder="e.g., Jesse" /></div>
+          <div data-id="25"><label data-id="26" class="text-xs text-jtext-400 font-medium block mb-1">Email</label><input data-id="27" type="email" id="ob-email" placeholder="you@example.com" /></div>
+          <div data-id="28"><label data-id="29" class="text-xs text-jtext-400 font-medium block mb-1">Business Name (optional)</label><input data-id="30" type="text" id="ob-biz" placeholder="My Reselling Biz" /></div>
+          <div data-id="31"><label data-id="32" class="text-xs text-jtext-400 font-medium block mb-1">Primary Category</label><select data-id="33" id="ob-cat"><option data-id="34">Electronics</option><option data-id="35">Sneakers</option><option data-id="36">Cards & Collectibles</option><option data-id="37">Clothing</option><option data-id="38">General</option></select></div>
+          <button data-id="39" class="gradient-btn w-full py-3 text-sm mt-2" id="ob-save-btn">Create My Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERIC MODAL -->
+    <div data-id="40" id="generic-modal" class="modal-overlay hidden"><div data-id="41" class="modal-content" id="generic-modal-content"></div></div>
+    <!-- FLIP MODAL -->
+    <div data-id="42" id="flip-modal" class="modal-overlay hidden"><div data-id="43" class="modal-content"><div data-id="44" class="flex items-center justify-between mb-4"><h2 data-id="45" class="text-lg font-bold flex items-center gap-2"><i data-id="46" data-lucide="plus-circle" class="w-5 h-5 text-jgreen-400"></i> Add New Flip</h2><button data-id="47" class="p-1 text-jtext-400 hover:text-jtext-100" id="close-flip-modal"><i data-id="48" data-lucide="x" class="w-5 h-5"></i></button></div><div data-id="49" class="space-y-3"><div data-id="50"><label data-id="51" class="text-xs text-jtext-400 font-medium block mb-1">Item Name</label><input data-id="52" type="text" id="flip-m-item" placeholder="e.g., Nike Air Max 90" /></div><div data-id="53" class="grid grid-cols-2 gap-3 grid-2col-mobile"><div data-id="54"><label data-id="55" class="text-xs text-jtext-400 font-medium block mb-1">Buy Price ($)</label><input data-id="56" type="number" id="flip-m-buy" placeholder="0" /></div><div data-id="57"><label data-id="58" class="text-xs text-jtext-400 font-medium block mb-1">Sell Price ($)</label><input data-id="59" type="number" id="flip-m-sell" placeholder="0" /></div></div><div data-id="60" class="grid grid-cols-2 gap-3 grid-2col-mobile"><div data-id="61"><label data-id="62" class="text-xs text-jtext-400 font-medium block mb-1">Platform</label><select data-id="63" id="flip-m-plat"><option data-id="64" value="eBay">eBay</option><option data-id="65" value="Amazon">Amazon</option><option data-id="66" value="Facebook">Facebook</option><option data-id="67" value="Poshmark">Poshmark</option><option data-id="68" value="Mercari">Mercari</option><option data-id="69" value="StockX">StockX</option></select></div><div data-id="70"><label data-id="71" class="text-xs text-jtext-400 font-medium block mb-1">Days to Sell</label><input data-id="72" type="number" id="flip-m-days" placeholder="0" /></div></div><div data-id="73"><label data-id="74" class="text-xs text-jtext-400 font-medium block mb-1">Notes</label><textarea data-id="75" id="flip-m-notes" rows="2" placeholder="Any notes..."></textarea></div><button data-id="76" class="gradient-btn w-full py-3 text-sm mt-2" id="save-flip-btn"><span data-id="77" class="flex items-center justify-center gap-2"><i data-id="78" data-lucide="check" class="w-4 h-4"></i> Save Flip</span></button></div></div></div>
+    <!-- INVENTORY MODAL -->
+    <div data-id="79" id="inv-modal" class="modal-overlay hidden"><div data-id="80" class="modal-content"><div data-id="81" class="flex items-center justify-between mb-4"><h2 data-id="82" class="text-lg font-bold flex items-center gap-2"><i data-id="83" data-lucide="plus-circle" class="w-5 h-5 text-jgold-400"></i> Add Inventory Item</h2><button data-id="84" class="p-1 text-jtext-400 hover:text-jtext-100" id="close-inv-modal"><i data-id="85" data-lucide="x" class="w-5 h-5"></i></button></div><div data-id="86" class="space-y-3"><div data-id="87"><label data-id="88" class="text-xs text-jtext-400 font-medium block mb-1">Product Name</label><input data-id="89" type="text" id="inv-m-name" placeholder="e.g., iPhone 14 Pro" /></div><div data-id="90" class="grid grid-cols-2 gap-3 grid-2col-mobile"><div data-id="91"><label data-id="92" class="text-xs text-jtext-400 font-medium block mb-1">SKU</label><input data-id="93" type="text" id="inv-m-sku" placeholder="JR-001" /></div><div data-id="94"><label data-id="95" class="text-xs text-jtext-400 font-medium block mb-1">Quantity</label><input data-id="96" type="number" id="inv-m-qty" placeholder="1" /></div></div><div data-id="97" class="grid grid-cols-2 gap-3 grid-2col-mobile"><div data-id="98"><label data-id="99" class="text-xs text-jtext-400 font-medium block mb-1">Buy Price ($)</label><input data-id="100" type="number" id="inv-m-buy" placeholder="0" /></div><div data-id="101"><label data-id="102" class="text-xs text-jtext-400 font-medium block mb-1">List Price ($)</label><input data-id="103" type="number" id="inv-m-list" placeholder="0" /></div></div><div data-id="104"><label data-id="105" class="text-xs text-jtext-400 font-medium block mb-1">Condition</label><select data-id="106" id="inv-m-cond"><option data-id="107">New</option><option data-id="108">Like New</option><option data-id="109">Good</option><option data-id="110">Fair</option></select></div><button data-id="111" class="gradient-btn w-full py-3 text-sm mt-2" id="save-inv-btn"><span data-id="112" class="flex items-center justify-center gap-2"><i data-id="113" data-lucide="check" class="w-4 h-4"></i> Save Item</span></button></div></div></div>
+
+    <!-- NAVBAR -->
+    <nav data-id="114" id="main-nav" class="glass fixed top-0 left-0 right-0 z-[9999]" style="width:100%">
+      <div data-id="115" class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between h-16">
+        <div data-id="116" class="flex items-center gap-2 cursor-pointer flex-shrink-0" id="logo-link">
+          <svg data-id="117" width="30" height="30" viewBox="0 0 32 32" fill="none"><polygon data-id="118" points="16,1 29.86,9 29.86,23 16,31 2.14,23 2.14,9" fill="none" stroke="url(#logoG)" stroke-width="1.5"/><text data-id="119" x="16" y="20" text-anchor="middle" fill="url(#logoG)" font-size="11" font-weight="800" font-family="Inter">JR</text><defs data-id="120"><linearGradient data-id="121" id="logoG" x1="0" y1="0" x2="32" y2="32"><stop data-id="122" offset="0%" stop-color="#d4af37"/><stop data-id="123" offset="100%" stop-color="#f5c842"/></linearGradient></defs></svg>
+          <span data-id="124" class="text-lg font-extrabold gradient-text whitespace-nowrap">JROC AI</span>
+        </div>
+        <div data-id="125" class="hidden lg:flex items-center gap-4 overflow-x-auto" id="desktop-nav">
+          <span data-id="126" class="nav-link active" data-page="home">Home</span>
+          <span data-id="127" class="nav-link" data-page="dashboard">Dashboard</span>
+          <div data-id="128" class="nav-item-mega relative"><span data-id="129" class="nav-link">Products <i data-id="130" data-lucide="chevron-down" class="w-3 h-3 inline-block ml-0.5" style="vertical-align:middle"></i></span>
+            <div data-id="131" class="mega-dropdown" style="min-width:600px"><div data-id="132" class="grid grid-cols-3 gap-6"><div data-id="133"><div data-id="134" class="mega-col-title">Search & Compare</div><span data-id="135" class="mega-link" data-page="start-search">Start Search</span><span data-id="136" class="mega-link" data-page="compare-prices">Compare Prices</span><span data-id="137" class="mega-link" data-page="deal-checker">Deal Checker</span><span data-id="138" class="mega-link" data-page="pricing-calc">Pricing Calculator</span></div><div data-id="139"><div data-id="140" class="mega-col-title">Scanners</div><span data-id="141" class="mega-link" data-page="upc-lookup">UPC Lookup</span><span data-id="142" class="mega-link" data-page="receipt-scanner">Receipt Scanner</span><span data-id="143" class="mega-link" data-page="vehicle-checker">Vehicle Checker</span><span data-id="144" class="mega-link" data-page="phone-checker">Phone Checker</span></div><div data-id="145"><div data-id="146" class="mega-col-title">Track & Manage</div><span data-id="147" class="mega-link" data-page="price-tracker">Price Tracker</span><span data-id="148" class="mega-link" data-page="appraisal">Free Appraisal</span><span data-id="149" class="mega-link" data-page="inventory">Inventory</span></div></div></div>
+          </div>
+          <span data-id="150" class="nav-link" data-page="tax-reports">Tax & Reports</span>
+          <span data-id="151" class="nav-link" data-page="video-scripts">Video Scripts</span>
+          <span data-id="152" class="nav-link" data-page="marketplace">Marketplace</span>
+          <span data-id="153" class="nav-link" data-page="leaderboard">Leaderboard</span>
+          <span data-id="154" class="nav-link" data-page="team">Team</span>
+          <span data-id="155" class="nav-link" data-page="admin">Admin</span>
+          <span data-id="156" class="nav-link" data-page="billing">Billing</span>
+        </div>
+        <div data-id="157" class="hidden lg:flex items-center gap-3">
+          <div data-id="158" class="relative" id="notif-bell-wrap">
+            <button data-id="159" class="p-2 text-jtext-400 hover:text-jgold-400 transition-colors" id="notif-bell-btn"><i data-id="160" data-lucide="bell" class="w-5 h-5"></i></button>
+            <span data-id="161" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-jred-400 text-white text-[10px] font-bold flex items-center justify-center hidden" id="notif-badge">0</span>
+            <div data-id="162" class="notif-dropdown" id="notif-dropdown">
+              <div data-id="163" class="flex items-center justify-between p-3 border-b" style="border-color:rgba(212,175,55,0.1)"><span data-id="164" class="text-sm font-bold">Notifications</span><button data-id="165" class="text-xs text-jgold-400 hover:underline" id="mark-all-read-btn">Mark All Read</button></div>
+              <div data-id="166" id="notif-list"></div>
+            </div>
+          </div>
+          <button data-id="167" class="gradient-btn px-4 py-2 text-sm" id="get-started-btn">Get Started</button>
+          <div data-id="168" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold cursor-pointer flex-shrink-0" style="background:linear-gradient(135deg,#d4af37,#f5c842);color:#0b0c0f" id="user-avatar">?</div>
+        </div>
+        <button data-id="169" id="mobile-menu-btn" class="lg:hidden p-2 text-jtext-400"><i data-id="170" data-lucide="menu" class="w-6 h-6"></i></button>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div data-id="171" id="mobile-menu" class="hidden fixed inset-0 z-[9998] flex flex-col overflow-y-auto" style="background:#0b0c0f">
+      <div data-id="172" class="flex items-center justify-between p-4 border-b flex-shrink-0" style="border-color:rgba(212,175,55,0.1)">
+        <span data-id="173" class="text-lg font-extrabold gradient-text">JROC AI</span>
+        <button data-id="174" id="mobile-close-btn" class="p-2 text-jtext-400"><i data-id="175" data-lucide="x" class="w-6 h-6"></i></button>
+      </div>
+      <div data-id="176" class="flex flex-col gap-1 p-4 flex-1" id="mobile-nav-items"></div>
+    </div>
+
+    <!-- MORE SHEET OVERLAY -->
+    <div data-id="177" class="more-sheet-overlay" id="more-sheet-overlay"></div>
+    <!-- MORE SHEET -->
+    <div data-id="178" class="more-sheet" id="more-sheet"><div data-id="179" class="more-sheet-handle"></div><div data-id="180" class="grid grid-cols-3 gap-2 p-4" id="more-sheet-grid"></div></div>
+
+    <!-- MOBILE TAB BAR -->
+    <div data-id="181" class="mobile-tab-bar" id="mobile-tab-bar">
+      <button data-id="182" class="mobile-tab active" data-mtab="home"><i data-id="183" data-lucide="home" class="w-5 h-5"></i><span data-id="184">Home</span></button>
+      <button data-id="185" class="mobile-tab" data-mtab="dashboard"><i data-id="186" data-lucide="bar-chart-3" class="w-5 h-5"></i><span data-id="187">Dash</span></button>
+      <button data-id="188" class="mobile-tab" data-mtab="start-search"><i data-id="189" data-lucide="bot" class="w-5 h-5"></i><span data-id="190">AI</span></button>
+      <button data-id="191" class="mobile-tab" data-mtab="marketplace"><i data-id="192" data-lucide="store" class="w-5 h-5"></i><span data-id="193">Market</span></button>
+      <button data-id="194" class="mobile-tab" id="more-tab-btn"><i data-id="195" data-lucide="menu" class="w-5 h-5"></i><span data-id="196">More</span></button>
+    </div>
+
+    <button data-id="197" class="back-to-top" id="back-to-top-btn"><i data-id="198" data-lucide="chevron-up" class="w-5 h-5"></i></button>
+
+    <!-- CHAT -->
+    <button data-id="199" class="chat-fab" id="chat-fab"><i data-id="200" data-lucide="message-circle" class="w-6 h-6"></i><span data-id="201" class="chat-badge hidden" id="chat-badge-el">0</span></button>
+    <div data-id="202" class="chat-panel" id="chat-panel">
+      <div data-id="203" class="flex items-center justify-between p-3 flex-shrink-0" style="border-bottom:1px solid rgba(212,175,55,0.1);background:rgba(212,175,55,0.04)">
+        <div data-id="204" class="flex items-center gap-2"><span data-id="205" class="text-sm font-bold">JROC AI Support</span><span data-id="206" class="flex items-center gap-1 text-xs text-jgreen-400"><span data-id="207" class="w-2 h-2 rounded-full bg-jgreen-400 live-dot"></span>Online</span></div>
+        <button data-id="208" class="p-1 text-jtext-400 hover:text-jtext-100" id="chat-close-btn"><i data-id="209" data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div data-id="210" class="flex-1 overflow-y-auto p-3 space-y-3" id="chat-messages"></div>
+      <div data-id="211" class="p-3 flex-shrink-0" style="border-top:1px solid rgba(212,175,55,0.08)">
+        <div data-id="212" class="flex gap-2"><input data-id="213" type="text" id="chat-input" placeholder="Ask JROC Bot..." class="flex-1 text-sm" style="min-height:40px" /><button data-id="214" class="gradient-btn px-3 py-2 text-sm" id="chat-send-btn"><i data-id="215" data-lucide="send" class="w-4 h-4"></i></button></div>
+      </div>
+    </div>
+
+    <main data-id="216">
+      <!-- HOME -->
+      <div data-id="217" id="page-home" class="page active">
+        <section data-id="218" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden px-4">
+          <div data-id="219" class="grid-bg"></div><div data-id="220" class="particles" id="hero-particles"></div>
+          <div data-id="221" class="relative z-10 text-center max-w-3xl mx-auto">
+            <h1 data-id="222" class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6" style="font-size:clamp(1.8rem,5vw,3.5rem)">Stack Bread. Scale Smart.<br data-id="223"><span data-id="224" class="gradient-text">JROC AI.</span></h1>
+            <p data-id="225" class="text-base md:text-lg text-jtext-400 max-w-2xl mx-auto mb-10 leading-relaxed">The gold standard AI platform for resellers who are serious about profit.</p>
+            <div data-id="226" class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button data-id="227" class="gradient-btn px-8 py-3.5 text-base pulse-btn w-full sm:w-auto" id="hero-launch-btn"><span data-id="228" class="flex items-center justify-center gap-2"><i data-id="229" data-lucide="rocket" class="w-5 h-5"></i> Launch Dashboard</span></button>
+              <button data-id="230" class="px-8 py-3.5 text-base font-semibold rounded-xl border border-jgold-400/30 text-jgold-400 hover:bg-jgold-100 transition-all w-full sm:w-auto" id="hero-demo-btn"><span data-id="231" class="flex items-center justify-center gap-2"><i data-id="232" data-lucide="play" class="w-5 h-5"></i> Watch Demo</span></button>
+            </div>
+          </div>
+        </section>
+        <section data-id="233" class="py-12 px-4 border-y" style="border-color:rgba(212,175,55,0.08);background:rgba(19,20,26,0.5)">
+          <div data-id="234" class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6" id="home-stats-grid"></div>
+        </section>
+        <section data-id="235" class="py-16 px-4">
+          <div data-id="236" class="max-w-6xl mx-auto">
+            <h2 data-id="237" class="text-2xl md:text-3xl font-extrabold text-center mb-4" style="font-size:clamp(1.3rem,3vw,1.8rem)">Everything You Need to <span data-id="238" class="gradient-text">Dominate</span></h2>
+            <p data-id="239" class="text-jtext-400 text-center mb-12 max-w-xl mx-auto text-sm">Six powerful tools, one platform. Built by resellers, for resellers.</p>
+            <div data-id="240" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div data-id="241" class="glass-card p-6"><div data-id="242" class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(212,175,55,0.15)"><i data-id="243" data-lucide="bot" class="w-5 h-5 text-jgold-400"></i></div><h3 data-id="244" class="text-base font-bold mb-2">AI Listing Generator</h3><p data-id="245" class="text-sm text-jtext-400">Write conversion-optimized listings in seconds.</p></div>
+              <div data-id="246" class="glass-card p-6"><div data-id="247" class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(0,230,118,0.15)"><i data-id="248" data-lucide="dollar-sign" class="w-5 h-5 text-jgreen-400"></i></div><h3 data-id="249" class="text-base font-bold mb-2">Smart Pricing Engine</h3><p data-id="250" class="text-sm text-jtext-400">AI analyzes margins, fees, and competition in real-time.</p></div>
+              <div data-id="251" class="glass-card p-6"><div data-id="252" class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(155,89,182,0.15)"><i data-id="253" data-lucide="rocket" class="w-5 h-5 text-jpurple-400"></i></div><h3 data-id="254" class="text-base font-bold mb-2">Multi-Marketplace Upload</h3><p data-id="255" class="text-sm text-jtext-400">List everywhere at once — eBay, Amazon, and more.</p></div>
+              <div data-id="256" class="glass-card p-6"><div data-id="257" class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(255,109,0,0.15)"><i data-id="258" data-lucide="bar-chart-3" class="w-5 h-5 text-jorange-400"></i></div><h3 data-id="259" class="text-base font-bold mb-2">Analytics Dashboard</h3><p data-id="260" class="text-sm text-jtext-400">Revenue, margins, platform breakdowns, and trends.</p></div>
+              <div data-id="261" class="glass-card p-6"><div data-id="262" class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(212,175,55,0.15)"><i data-id="263" data-lucide="store" class="w-5 h-5 text-jgold-400"></i></div><h3 data-id="264" class="text-base font-bold mb-2">Reseller Hub</h3><p data-id="265" class="text-sm text-jtext-400">Source, flip, profit. Full reseller workflow.</p></div>
+              <div data-id="266" class="glass-card p-6"><div data-id="267" class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(155,89,182,0.15)"><i data-id="268" data-lucide="target" class="w-5 h-5 text-jpurple-400"></i></div><h3 data-id="269" class="text-base font-bold mb-2">Keyword Optimizer</h3><p data-id="270" class="text-sm text-jtext-400">Rank #1 on every platform with AI-powered keywords.</p></div>
+            </div>
+          </div>
+        </section>
+        <section data-id="271" class="py-16 px-4" style="background:rgba(19,20,26,0.3)">
+          <div data-id="272" class="max-w-5xl mx-auto">
+            <h2 data-id="273" class="text-2xl md:text-3xl font-extrabold text-center mb-4" style="font-size:clamp(1.3rem,3vw,1.8rem)">Simple, Transparent <span data-id="274" class="gradient-text">Pricing</span></h2>
+            <p data-id="275" class="text-jtext-400 text-center mb-12 max-w-xl mx-auto text-sm">Start free, scale as you grow.</p>
+            <div data-id="276" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div data-id="277" class="glass-card p-6 md:p-8"><h3 data-id="278" class="text-lg font-bold mb-1">Starter</h3><div data-id="279" class="text-3xl font-extrabold mb-1">$29<span data-id="280" class="text-base font-normal text-jtext-400">/mo</span></div><p data-id="281" class="text-sm text-jtext-400 mb-6">Perfect for getting started</p><ul data-id="282" class="flex-1 space-y-3 mb-8"><li data-id="283" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="284" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>Up to 50 listings/mo</li><li data-id="285" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="286" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>3 marketplace connections</li><li data-id="287" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="288" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>Basic analytics</li></ul><button data-id="289" class="w-full py-3 rounded-xl font-semibold text-sm border border-jgold-400/30 text-jgold-400 hover:bg-jgold-100 transition-all pricing-choose-btn" data-plan="starter">Choose Starter</button></div>
+              <div data-id="290" class="glass-card p-6 md:p-8 relative glow-gold" style="border-color:rgba(212,175,55,0.3)"><div data-id="291" class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold" style="background:linear-gradient(135deg,#d4af37,#f5c842);color:#0b0c0f">Most Popular</div><h3 data-id="292" class="text-lg font-bold mb-1">Pro</h3><div data-id="293" class="text-3xl font-extrabold mb-1 gradient-text">$79<span data-id="294" class="text-base font-normal" style="-webkit-text-fill-color:#8a8090">/mo</span></div><p data-id="295" class="text-sm text-jtext-400 mb-6">For serious sellers</p><ul data-id="296" class="flex-1 space-y-3 mb-8"><li data-id="297" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="298" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>Unlimited listings</li><li data-id="299" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="300" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>All marketplaces</li><li data-id="301" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="302" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>Advanced AI tools</li><li data-id="303" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="304" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>Priority support</li></ul><button data-id="305" class="gradient-btn w-full py-3 text-sm pricing-choose-btn" data-plan="pro">Choose Pro</button></div>
+              <div data-id="306" class="glass-card p-6 md:p-8"><h3 data-id="307" class="text-lg font-bold mb-1">Empire</h3><div data-id="308" class="text-3xl font-extrabold mb-1">$199<span data-id="309" class="text-base font-normal text-jtext-400">/mo</span></div><p data-id="310" class="text-sm text-jtext-400 mb-6">Build your empire</p><ul data-id="311" class="flex-1 space-y-3 mb-8"><li data-id="312" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="313" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>Everything in Pro</li><li data-id="314" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="315" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>White label + API access</li><li data-id="316" class="flex items-center gap-2 text-sm text-jtext-400"><i data-id="317" data-lucide="check" class="w-4 h-4 text-jgreen-400 flex-shrink-0"></i>Dedicated account manager</li></ul><button data-id="318" class="w-full py-3 rounded-xl font-semibold text-sm border border-jpurple-400/30 text-jpurple-400 hover:bg-jpurple-200 transition-all pricing-choose-btn" data-plan="empire">Choose Empire</button></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div data-id="319" id="page-dashboard" class="page">
+        <div data-id="320" class="flex min-h-[calc(100vh-4rem)]">
+          <aside data-id="321" class="dashboard-sidebar w-56 flex-shrink-0 p-4 border-r hidden md:block" style="background:rgba(19,20,26,0.5);border-color:rgba(212,175,55,0.08)" id="dash-sidebar">
+            <div data-id="322" class="flex items-center gap-3 mb-6 p-2"><div data-id="323" class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold" style="background:linear-gradient(135deg,#d4af37,#f5c842);color:#0b0c0f" id="dash-avatar">?</div><div data-id="324"><div data-id="325" class="text-sm font-semibold" id="dash-username">User</div><span data-id="326" class="text-xs px-2 py-0.5 rounded-full" style="background:linear-gradient(135deg,#d4af37,#f5c842);color:#0b0c0f;font-weight:600" id="dash-badge">Pro</span></div></div>
+            <div data-id="327" class="space-y-1"><div data-id="328" class="sidebar-link active" data-dash="overview"><i data-id="329" data-lucide="layout-dashboard" class="w-4 h-4"></i>Overview</div><div data-id="330" class="sidebar-link" data-dash="listings"><i data-id="331" data-lucide="list" class="w-4 h-4"></i>Listings</div><div data-id="332" class="sidebar-link" data-dash="flips"><i data-id="333" data-lucide="repeat" class="w-4 h-4"></i>Flip Tracker</div><div data-id="334" class="sidebar-link" data-page="inventory"><i data-id="335" data-lucide="box" class="w-4 h-4"></i>Inventory</div><div data-id="336" class="sidebar-link" data-page="pricing-calc"><i data-id="337" data-lucide="calculator" class="w-4 h-4"></i>Pricing Calc</div>
+            <div data-id="338" class="sidebar-link" data-page="tax-reports"><i data-id="339" data-lucide="file-text" class="w-4 h-4"></i>Tax & Reports</div>
+            <div data-id="340" class="sidebar-link" data-page="video-scripts"><i data-id="341" data-lucide="video" class="w-4 h-4"></i>Video Scripts</div>
+            <div data-id="342" class="sidebar-link" data-page="team"><i data-id="343" data-lucide="users" class="w-4 h-4"></i>Team</div>
+            </div>
+          </aside>
+          <div data-id="344" class="flex-1 p-4 md:p-8 overflow-auto">
+            <div data-id="345" class="flex items-center justify-between mb-6"><div data-id="346"><h1 data-id="347" class="text-xl md:text-2xl font-extrabold" id="dash-greeting" style="font-size:clamp(1.2rem,3vw,1.6rem)">Good evening, Jesse</h1><p data-id="348" class="text-sm text-jtext-400 mt-1">Here's what's happening.</p></div><button data-id="349" class="md:hidden p-2 text-jtext-400" id="dash-sidebar-toggle"><i data-id="350" data-lucide="panel-left" class="w-5 h-5"></i></button></div>
+            <div data-id="351" id="dash-content"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARKETPLACE -->
+      <div data-id="352" id="page-marketplace" class="page">
+        <div data-id="353" class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+          <div data-id="354" class="text-center mb-8"><h1 data-id="355" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="356" class="gradient-text">Deal Marketplace</span></h1><p data-id="357" class="text-jtext-400 text-sm">Browse curated deals. Prices from real platform data.</p></div>
+          <div data-id="358" class="glass-card-static p-4 mb-6"><div data-id="359" class="flex flex-col md:flex-row gap-3"><input data-id="360" type="text" id="mkt-search" placeholder="Search deals..." class="flex-1" /><select data-id="361" class="md:w-40" id="mkt-cat-select"><option data-id="362" value="All">All Categories</option><option data-id="363" value="Electronics">Electronics</option><option data-id="364" value="Sneakers">Sneakers</option><option data-id="365" value="Cards">Cards</option><option data-id="366" value="Clothing">Clothing</option></select><select data-id="367" class="md:w-36" id="mkt-sort-select"><option data-id="368" value="newest">Newest</option><option data-id="369" value="roi">Best ROI</option></select></div></div>
+          <div data-id="370" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="mkt-grid"></div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div data-id="371" id="page-leaderboard" class="page">
+        <div data-id="372" class="max-w-5xl mx-auto px-4 py-8 md:py-12">
+          <div data-id="373" class="text-center mb-8"><h1 data-id="374" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="375" class="gradient-text">Seller Leaderboard</span></h1></div>
+          <div data-id="376" class="glass-card-static overflow-hidden"><div data-id="377" class="overflow-x-auto" style="-webkit-overflow-scrolling:touch"><table data-id="378" class="w-full text-sm" style="min-width:600px"><thead data-id="379"><tr data-id="380" class="text-left text-xs text-jtext-600 uppercase" style="border-bottom:1px solid rgba(212,175,55,0.1);position:sticky;top:0;background:#13141a"><th data-id="381" class="py-3 px-3">Rank</th><th data-id="382" class="py-3 px-3">Seller</th><th data-id="383" class="py-3 px-3">Sales</th><th data-id="384" class="py-3 px-3">Revenue</th><th data-id="385" class="py-3 px-3">XP</th></tr></thead><tbody data-id="386" id="lb-tbody"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div data-id="387" id="page-inventory" class="page">
+        <div data-id="388" class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+          <div data-id="389" class="flex flex-col md:flex-row items-start md:items-center justify-between mb-6 gap-4"><div data-id="390"><h1 data-id="391" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-1"><span data-id="392" class="gradient-text">Inventory Manager</span></h1></div><button data-id="393" class="gradient-btn px-4 py-2 text-sm" id="inv-add-btn"><span data-id="394" class="flex items-center gap-2"><i data-id="395" data-lucide="plus" class="w-4 h-4"></i> Add Item</span></button></div>
+          <div data-id="396" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6" id="inv-stats-grid"></div>
+          <div data-id="397" id="inv-table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- PRICING CALCULATOR -->
+      <div data-id="398" id="page-pricing-calc" class="page">
+        <div data-id="399" class="max-w-4xl mx-auto px-4 py-8 md:py-12">
+          <div data-id="400" class="text-center mb-8"><h1 data-id="401" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="402" class="gradient-text">Pricing Calculator</span></h1><p data-id="403" class="text-jtext-400 text-sm">Calculate optimal listing prices with real platform fees.</p></div>
+          <div data-id="404" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div data-id="405" class="glass-card-static p-6"><div data-id="406" class="space-y-4">
+              <div data-id="407"><label data-id="408" class="text-xs text-jtext-400 font-medium block mb-1">Item Cost ($)</label><input data-id="409" type="number" id="calc-cost" placeholder="0" value="50" /></div>
+              <div data-id="410"><label data-id="411" class="text-xs text-jtext-400 font-medium block mb-1">Shipping Cost ($)</label><input data-id="412" type="number" id="calc-ship" placeholder="0" value="8" /></div>
+              <div data-id="413"><label data-id="414" class="text-xs text-jtext-400 font-medium block mb-1">Platform</label><select data-id="415" id="calc-platform"><option data-id="416" value="eBay">eBay (13.25%)</option><option data-id="417" value="Amazon">Amazon (15%)</option><option data-id="418" value="Poshmark">Poshmark (20%)</option><option data-id="419" value="Mercari">Mercari (10%)</option><option data-id="420" value="Facebook">Facebook (5%)</option><option data-id="421" value="Depop">Depop (10%)</option><option data-id="422" value="Etsy">Etsy (10.25%)</option><option data-id="423" value="OfferUp">OfferUp (12.9%)</option><option data-id="424" value="StockX">StockX (9.5%)</option><option data-id="425" value="Grailed">Grailed (9%)</option></select></div>
+              <div data-id="426"><label data-id="427" class="text-xs text-jtext-400 font-medium block mb-1">Target Margin: <span data-id="428" id="calc-margin-val" class="text-jgold-400">30%</span></label><input data-id="429" type="range" id="calc-margin" min="5" max="80" value="30" style="accent-color:#d4af37" /></div>
+              <button data-id="430" class="gradient-btn w-full py-3 text-sm" id="calc-btn"><span data-id="431" class="flex items-center justify-center gap-2"><i data-id="432" data-lucide="calculator" class="w-4 h-4"></i> Calculate</span></button>
+            </div></div>
+            <div data-id="433" class="glass-card-static p-6" id="calc-results"><div data-id="434" class="empty-state"><div data-id="435" class="text-3xl mb-2">📊</div><p data-id="436" class="text-sm text-jtext-400">Enter your costs and click Calculate</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- START SEARCH -->
+      <div data-id="437" id="page-start-search" class="page">
+        <div data-id="438" class="max-w-5xl mx-auto px-4 py-8 md:py-12">
+          <div data-id="439" class="text-center mb-10"><h1 data-id="440" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="441" class="gradient-text">Universal Product Search</span></h1><p data-id="442" class="text-jtext-400 text-sm">Search any product — powered by AI</p></div>
+          <div data-id="443" class="glass-card-static p-6 mb-8"><div data-id="444" class="flex gap-3 flex-col sm:flex-row"><input data-id="445" type="text" id="universal-search-input" placeholder="Search for anything..." class="flex-1 text-base" /><button data-id="446" class="gradient-btn px-6 py-3 text-sm flex items-center justify-center gap-2 w-full sm:w-auto" id="universal-search-btn"><i data-id="447" data-lucide="search" class="w-4 h-4"></i> Search</button></div></div>
+          <div data-id="448" id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"><div data-id="449" class="empty-state col-span-full"><i data-id="450" data-lucide="search" class="w-12 h-12 text-jtext-600 mx-auto mb-3"></i><p data-id="451" class="text-sm text-jtext-600">Enter a search term and click Search</p></div></div>
+        </div>
+      </div>
+
+      <!-- COMPARE PRICES -->
+      <div data-id="452" id="page-compare-prices" class="page"><div data-id="453" class="max-w-5xl mx-auto px-4 py-8 md:py-12"><div data-id="454" class="text-center mb-10"><h1 data-id="455" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="456" class="gradient-text">Price Comparison Tool</span></h1></div><div data-id="457" class="glass-card-static p-6"><div data-id="458" class="flex gap-3 flex-col sm:flex-row mb-6"><input data-id="459" type="text" id="compare-input" placeholder="Enter product name..." class="flex-1" /><button data-id="460" class="gradient-btn px-6 py-3 text-sm w-full sm:w-auto" id="compare-btn"><span data-id="461" class="flex items-center justify-center gap-2"><i data-id="462" data-lucide="search" class="w-4 h-4"></i> Compare</span></button></div><div data-id="463" id="compare-output" class="text-sm text-jtext-600 text-center py-8"><p data-id="464">Search for a product to see cross-platform pricing</p></div></div></div></div>
+
+      <!-- DEAL CHECKER -->
+      <div data-id="465" id="page-deal-checker" class="page"><div data-id="466" class="max-w-4xl mx-auto px-4 py-8 md:py-12"><div data-id="467" class="text-center mb-10"><h1 data-id="468" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="469" class="gradient-text">Deal Checker</span></h1></div><div data-id="470" class="glass-card-static p-6"><div data-id="471" class="space-y-3 mb-4"><div data-id="472"><label data-id="473" class="text-xs text-jtext-400 font-medium block mb-1">Item Name</label><input data-id="474" type="text" id="deal-item" placeholder="e.g., PS5 Digital" /></div><div data-id="475"><label data-id="476" class="text-xs text-jtext-400 font-medium block mb-1">Listed Price ($)</label><input data-id="477" type="number" id="deal-price" placeholder="299" /></div><button data-id="478" class="gradient-btn w-full py-3 text-sm" id="check-deal-btn"><span data-id="479" class="flex items-center justify-center gap-2"><i data-id="480" data-lucide="sparkles" class="w-4 h-4"></i> Check Deal</span></button></div><div data-id="481" id="deal-output" class="mt-4"></div></div></div></div>
+
+      <!-- UPC LOOKUP -->
+      <div data-id="482" id="page-upc-lookup" class="page"><div data-id="483" class="max-w-4xl mx-auto px-4 py-8 md:py-12"><div data-id="484" class="text-center mb-10"><h1 data-id="485" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="486" class="gradient-text">UPC / Barcode Lookup</span></h1></div><div data-id="487" class="glass-card-static p-6 mb-8"><div data-id="488" class="flex gap-3 flex-col sm:flex-row"><input data-id="489" type="text" id="upc-input" placeholder="Enter UPC, EAN, or ISBN..." class="flex-1" /><button data-id="490" class="gradient-btn px-6 py-3 text-sm w-full sm:w-auto" id="upc-lookup-btn"><span data-id="491" class="flex items-center gap-2"><i data-id="492" data-lucide="search" class="w-4 h-4"></i> Lookup</span></button></div></div><div data-id="493" id="upc-results"></div></div></div>
+
+      <!-- RECEIPT SCANNER -->
+      <div data-id="494" id="page-receipt-scanner" class="page"><div data-id="495" class="max-w-4xl mx-auto px-4 py-8 md:py-12"><div data-id="496" class="text-center mb-10"><h1 data-id="497" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="498" class="gradient-text">Receipt Scanner</span></h1></div><div data-id="499" class="glass-card-static p-6 mb-8"><textarea data-id="500" id="receipt-input" rows="5" placeholder="Sony Headphones, $29.99&#10;Nike Shoes, $45.00"></textarea><button data-id="501" class="gradient-btn w-full py-3 text-sm mt-4" id="scan-receipt-btn"><span data-id="502" class="flex items-center justify-center gap-2"><i data-id="503" data-lucide="sparkles" class="w-4 h-4"></i> Analyze Receipt</span></button></div><div data-id="504" id="receipt-results"></div></div></div>
+
+      <!-- VEHICLE CHECKER -->
+      <div data-id="505" id="page-vehicle-checker" class="page"><div data-id="506" class="max-w-5xl mx-auto px-4 py-8 md:py-12"><div data-id="507" class="text-center mb-10"><h1 data-id="508" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="509" class="gradient-text">Vehicle Value Checker</span></h1></div><div data-id="510" class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div data-id="511" class="glass-card-static p-6"><div data-id="512" class="space-y-3"><div data-id="513" class="grid grid-cols-2 gap-3 grid-2col-mobile"><div data-id="514"><label data-id="515" class="text-xs text-jtext-400 font-medium block mb-1">Year</label><select data-id="516" id="vehicle-year"><option data-id="517">2024</option><option data-id="518">2023</option><option data-id="519">2022</option><option data-id="520">2021</option><option data-id="521">2020</option></select></div><div data-id="522"><label data-id="523" class="text-xs text-jtext-400 font-medium block mb-1">Make</label><select data-id="524" id="vehicle-make"><option data-id="525">Toyota</option><option data-id="526">Honda</option><option data-id="527">Ford</option><option data-id="528">Tesla</option></select></div></div><div data-id="529"><label data-id="530" class="text-xs text-jtext-400 font-medium block mb-1">Model</label><input data-id="531" type="text" id="vehicle-model" placeholder="e.g., Camry" /></div><div data-id="532" class="grid grid-cols-2 gap-3 grid-2col-mobile"><div data-id="533"><label data-id="534" class="text-xs text-jtext-400 font-medium block mb-1">Mileage</label><input data-id="535" type="number" id="vehicle-miles" placeholder="45000" /></div><div data-id="536"><label data-id="537" class="text-xs text-jtext-400 font-medium block mb-1">Condition</label><select data-id="538" id="vehicle-cond"><option data-id="539">Excellent</option><option data-id="540">Good</option><option data-id="541">Fair</option></select></div></div><button data-id="542" class="gradient-btn w-full py-3 text-sm" id="check-vehicle-btn"><span data-id="543" class="flex items-center justify-center gap-2"><i data-id="544" data-lucide="sparkles" class="w-4 h-4"></i> Check Value</span></button></div></div><div data-id="545" id="vehicle-results" class="glass-card-static p-6 flex items-center justify-center"><p data-id="546" class="text-sm text-jtext-600">Fill in details and click Check Value</p></div></div></div></div>
+
+      <!-- PHONE CHECKER -->
+      <div data-id="547" id="page-phone-checker" class="page"><div data-id="548" class="max-w-5xl mx-auto px-4 py-8 md:py-12"><div data-id="549" class="text-center mb-10"><h1 data-id="550" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="551" class="gradient-text">Phone Price Checker</span></h1></div><div data-id="552" class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div data-id="553" class="glass-card-static p-6"><div data-id="554" class="space-y-3"><div data-id="555"><label data-id="556" class="text-xs text-jtext-400 font-medium block mb-1">Brand</label><select data-id="557" id="phone-brand"><option data-id="558">Apple</option><option data-id="559">Samsung</option><option data-id="560">Google</option></select></div><div data-id="561"><label data-id="562" class="text-xs text-jtext-400 font-medium block mb-1">Model</label><input data-id="563" type="text" id="phone-model" placeholder="e.g., iPhone 15 Pro Max" /></div><div data-id="564" class="grid grid-cols-2 gap-3 grid-2col-mobile"><div data-id="565"><label data-id="566" class="text-xs text-jtext-400 font-medium block mb-1">Storage</label><select data-id="567" id="phone-storage"><option data-id="568">128GB</option><option data-id="569">256GB</option><option data-id="570">512GB</option></select></div><div data-id="571"><label data-id="572" class="text-xs text-jtext-400 font-medium block mb-1">Condition</label><select data-id="573" id="phone-cond"><option data-id="574">New/Sealed</option><option data-id="575">Like New</option><option data-id="576">Good</option></select></div></div><button data-id="577" class="gradient-btn w-full py-3 text-sm" id="check-phone-btn"><span data-id="578" class="flex items-center justify-center gap-2"><i data-id="579" data-lucide="sparkles" class="w-4 h-4"></i> Check Phone Value</span></button></div></div><div data-id="580" id="phone-results" class="glass-card-static p-6 flex items-center justify-center"><p data-id="581" class="text-sm text-jtext-600">Enter phone details</p></div></div></div></div>
+
+      <!-- PRICE TRACKER -->
+      <div data-id="582" id="page-price-tracker" class="page"><div data-id="583" class="max-w-5xl mx-auto px-4 py-8 md:py-12"><div data-id="584" class="text-center mb-10"><h1 data-id="585" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="586" class="gradient-text">Price Tracker & Alerts</span></h1></div><div data-id="587" id="tracker-content"></div></div></div>
+
+      <!-- APPRAISAL -->
+      <div data-id="588" id="page-appraisal" class="page"><div data-id="589" class="max-w-4xl mx-auto px-4 py-8 md:py-12"><div data-id="590" class="text-center mb-10"><h1 data-id="591" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="592" class="gradient-text">Free Online Appraisal</span></h1></div><div data-id="593" class="glass-card-static p-6"><div data-id="594" class="space-y-3"><textarea data-id="595" id="appraisal-desc" rows="4" placeholder="Describe your item in detail..."></textarea><select data-id="596" id="appraisal-cat"><option data-id="597">Antiques</option><option data-id="598">Electronics</option><option data-id="599">Jewelry</option><option data-id="600">Collectibles</option></select><button data-id="601" class="gradient-btn w-full py-3 text-sm" id="appraisal-btn"><span data-id="602" class="flex items-center justify-center gap-2"><i data-id="603" data-lucide="sparkles" class="w-4 h-4"></i> Get Free Appraisal</span></button></div><div data-id="604" id="appraisal-output" class="mt-4"></div></div></div></div>
+
+      <!-- ADMIN -->
+      <div data-id="605" id="page-admin" class="page">
+        <div data-id="606" class="flex min-h-[calc(100vh-4rem)]">
+          <aside data-id="607" class="dashboard-sidebar w-52 flex-shrink-0 p-3 border-r hidden md:block" style="background:rgba(19,20,26,0.5);border-color:rgba(212,175,55,0.08)" id="admin-sidebar">
+            <div data-id="608" class="flex items-center gap-2 mb-6 p-2"><span data-id="609" class="text-sm font-bold gradient-text">Admin Panel</span></div>
+            <div data-id="610" class="space-y-0.5" id="admin-sidebar-links">
+              <div data-id="611" class="sidebar-link active" data-atab="overview"><i data-id="612" data-lucide="layout-dashboard" class="w-4 h-4"></i><span data-id="613">Overview</span></div>
+              <div data-id="614" class="sidebar-link" data-atab="connections"><i data-id="615" data-lucide="plug" class="w-4 h-4"></i><span data-id="616">Connections</span></div>
+              <div data-id="617" class="sidebar-link" data-atab="api-keys"><i data-id="618" data-lucide="key" class="w-4 h-4"></i><span data-id="619">API Keys</span></div>
+              <div data-id="620" class="sidebar-link" data-atab="go-live"><i data-id="621" data-lucide="rocket" class="w-4 h-4"></i><span data-id="622">Go Live</span></div>
+            </div>
+          </aside>
+          <div data-id="623" class="flex-1 p-4 md:p-6 overflow-auto" id="admin-content"></div>
+        </div>
+      </div>
+
+      <!-- BILLING -->
+      <div data-id="624" id="page-billing" class="page"><div data-id="625" class="max-w-5xl mx-auto px-4 py-8 md:py-12"><div data-id="626" class="text-center mb-10"><h1 data-id="627" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="628" class="gradient-text">Billing & Subscription</span></h1></div><div data-id="629" id="billing-content"></div></div></div>
+
+      <!-- NOTIFICATIONS -->
+      <div data-id="630" id="page-notifications" class="page"><div data-id="631" class="max-w-5xl mx-auto px-4 py-8 md:py-12"><div data-id="632" class="text-center mb-8"><h1 data-id="633" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="634" class="gradient-text">Notification Center</span></h1></div><div data-id="635" id="notif-full-list"></div></div></div>
+
+      <!-- ============ FEATURE 1: TAX & REPORTS ============ -->
+      <div data-id="636" id="page-tax-reports" class="page">
+        <div data-id="637" class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+          <div data-id="638" class="text-center mb-8">
+            <h1 data-id="639" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="640" class="gradient-text">Tax & P&L Reports</span></h1>
+            <p data-id="641" class="text-jtext-400 text-sm">Automated accounting for resellers — quarters, 1099-K, expenses, and profit.</p>
+          </div>
+          <div data-id="642" class="flex flex-wrap gap-2 mb-6 tab-filter-bar no-print" id="tax-tabs">
+            <button data-id="643" class="tab-filter active" data-ttab="overview">Overview</button>
+            <button data-id="644" class="tab-filter" data-ttab="pnl">P&L Report</button>
+            <button data-id="645" class="tab-filter" data-ttab="expenses">Expense Tracker</button>
+            <button data-id="646" class="tab-filter" data-ttab="1099k">1099-K Prep</button>
+            <button data-id="647" class="tab-filter" data-ttab="export">Export</button>
+          </div>
+          <div data-id="648" id="tax-content"></div>
+        </div>
+      </div>
+
+      <!-- ============ FEATURE 2: VIDEO SCRIPTS ============ -->
+      <div data-id="649" id="page-video-scripts" class="page">
+        <div data-id="650" class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+          <div data-id="651" class="text-center mb-8">
+            <h1 data-id="652" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-2"><span data-id="653" class="gradient-text">AI Video Script Generator</span></h1>
+            <p data-id="654" class="text-jtext-400 text-sm">Turn any product into a viral TikTok, YouTube, or Instagram Reel script in seconds.</p>
+          </div>
+          <div data-id="655" class="flex flex-wrap gap-2 mb-6 no-print" id="vid-platform-tabs">
+            <button data-id="656" class="tab-filter active" data-vplat="TikTok">TikTok</button>
+            <button data-id="657" class="tab-filter" data-vplat="YouTube">YouTube</button>
+            <button data-id="658" class="tab-filter" data-vplat="Instagram Reels">IG Reels</button>
+            <button data-id="659" class="tab-filter" data-vplat="Facebook Video">Facebook</button>
+            <button data-id="660" class="tab-filter" data-vplat="YouTube Shorts">YT Shorts</button>
+            <button data-id="661" class="tab-filter" data-vplat="Podcast">Podcast</button>
+          </div>
+          <div data-id="662" class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+            <div data-id="663" class="lg:col-span-2 glass-card-static p-6" id="vid-form-panel">
+              <h3 data-id="664" class="text-sm font-bold mb-4 flex items-center gap-2"><i data-id="665" data-lucide="settings" class="w-4 h-4 text-jgold-400"></i> Script Settings</h3>
+              <div data-id="666" class="space-y-3">
+                <div data-id="667"><label data-id="668" class="text-xs text-jtext-400 font-medium block mb-1">Product Name</label><input data-id="669" type="text" id="vid-product" placeholder="e.g., Nike Dunk Low Panda" /></div>
+                <div data-id="670"><label data-id="671" class="text-xs text-jtext-400 font-medium block mb-1">Selling Price ($)</label><input data-id="672" type="number" id="vid-price" placeholder="150" /></div>
+                <div data-id="673"><label data-id="674" class="text-xs text-jtext-400 font-medium block mb-1">Key Features</label><textarea data-id="675" id="vid-features" rows="2" placeholder="What makes it special?"></textarea></div>
+                <div data-id="676"><label data-id="677" class="text-xs text-jtext-400 font-medium block mb-1">Target Audience</label><select data-id="678" id="vid-audience"><option data-id="679">Bargain Hunters</option><option data-id="680">Collectors</option><option data-id="681">Resellers</option><option data-id="682">Sneakerheads</option><option data-id="683">Tech Lovers</option><option data-id="684">Fashion Lovers</option><option data-id="685">General Public</option></select></div>
+                <div data-id="686"><label data-id="687" class="text-xs text-jtext-400 font-medium block mb-1">Video Style</label><select data-id="688" id="vid-style"><option data-id="689" value="Hype/Hypebeast">🔥 Hype/Hypebeast</option><option data-id="690" value="Profit Reveal">🤑 Profit Reveal</option><option data-id="691" value="Unboxing">📦 Unboxing</option><option data-id="692" value="Educational">🧠 Educational</option><option data-id="693" value="Comedy/Skit">😂 Comedy/Skit</option><option data-id="694" value="Deal Alert">💰 Deal Alert</option><option data-id="695" value="Storytelling">📖 Storytelling</option><option data-id="696" value="Flex/Showcase">🏆 Flex/Showcase</option></select></div>
+                <div data-id="697"><label data-id="698" class="text-xs text-jtext-400 font-medium block mb-1">Video Length</label><select data-id="699" id="vid-length"><option data-id="700">15 sec</option><option data-id="701">30 sec</option><option data-id="702" selected>60 sec</option><option data-id="703">3-5 min</option><option data-id="704">10+ min</option></select></div>
+                <div data-id="705"><label data-id="706" class="text-xs text-jtext-400 font-medium block mb-1">Call to Action</label><select data-id="707" id="vid-cta"><option data-id="708">Follow for more</option><option data-id="709">Link in bio</option><option data-id="710">Comment below</option><option data-id="711">DM me</option><option data-id="712">Shop now</option><option data-id="713">Subscribe</option></select></div>
+                <button data-id="714" class="gradient-btn w-full py-3 text-sm pulse-btn" id="gen-script-btn"><span data-id="715" class="flex items-center justify-center gap-2"><i data-id="716" data-lucide="sparkles" class="w-4 h-4"></i> Generate Script</span></button>
+              </div>
+            </div>
+            <div data-id="717" class="lg:col-span-3 glass-card-static p-6" id="vid-output">
+              <div data-id="718" class="empty-state"><div data-id="719" class="text-3xl mb-2">🎬</div><h3 data-id="720" class="text-base font-bold mb-1">No script generated yet</h3><p data-id="721" class="text-sm text-jtext-400">Fill in the form and click Generate Script</p></div>
+            </div>
+          </div>
+          <div data-id="722" class="glass-card-static p-6 mb-8">
+            <h3 data-id="723" class="text-sm font-bold mb-4 flex items-center gap-2"><i data-id="724" data-lucide="bookmark" class="w-4 h-4 text-jgold-400"></i> Saved Scripts</h3>
+            <div data-id="725" id="saved-scripts-list"></div>
+          </div>
+          <div data-id="726" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div data-id="727" class="glass-card p-4"><div data-id="728" class="text-lg mb-1">🎣</div><p data-id="729" class="text-xs text-jtext-400">Best hooks start with a question, a price reveal, or a surprising fact</p></div>
+            <div data-id="730" class="glass-card p-4"><div data-id="731" class="text-lg mb-1">⏱️</div><p data-id="732" class="text-xs text-jtext-400">TikTok: post at 6–10pm. YouTube Shorts: 12pm–3pm performs best</p></div>
+            <div data-id="733" class="glass-card p-4"><div data-id="734" class="text-lg mb-1">🔁</div><p data-id="735" class="text-xs text-jtext-400">Repurpose one script across all 5 platforms with slight tweaks</p></div>
+            <div data-id="736" class="glass-card p-4"><div data-id="737" class="text-lg mb-1">📊</div><p data-id="738" class="text-xs text-jtext-400">Videos under 30 seconds get 2x more completions on TikTok</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ FEATURE 3: TEAM ============ -->
+      <div data-id="739" id="page-team" class="page">
+        <div data-id="740" class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+          <div data-id="741" class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
+            <div data-id="742">
+              <h1 data-id="743" style="font-size:clamp(1.3rem,3vw,1.8rem)" class="font-extrabold mb-1"><span data-id="744" class="gradient-text">Team Management</span></h1>
+              <p data-id="745" class="text-jtext-400 text-sm">Manage your crew, assign roles, track performance.</p>
+            </div>
+            <button data-id="746" class="gradient-btn px-4 py-2 text-sm" id="invite-member-btn"><span data-id="747" class="flex items-center gap-2"><i data-id="748" data-lucide="user-plus" class="w-4 h-4"></i> Invite Member</span></button>
+          </div>
+          <div data-id="749" id="team-content"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer data-id="750" class="py-8 px-4 border-t text-center" style="border-color:rgba(212,175,55,0.08);background:rgba(19,20,26,0.3)">
+      <div data-id="751" class="max-w-6xl mx-auto">
+        <div data-id="752" class="flex items-center justify-center gap-2 mb-3"><span data-id="753" class="text-base font-extrabold gradient-text">JROC AI</span></div>
+        <p data-id="754" class="text-xs text-jtext-600">© 2026 JROC AI — Stack Bread. Scale Smart. | Prospect Park, PA</p>
+        <p data-id="755" class="text-xs text-jtext-600 mt-1">Made by Copilot</p>
+      </div>
+    </footer>
+
+    <script>
+    // ===== GUARD LUCIDE =====
+    function RI(){if(typeof lucide!=='undefined'&&typeof lucide.createIcons==='function'){try{lucide.createIcons()}catch(e){}}}
+
+    // ===== PERSISTENCE LAYER (AppSDK) =====
+    const SDK = window.AppSDK;
+    const COLLECTIONS = {user:'jroc_user',listings:'jroc_listings',inventory:'jroc_inventory',flips:'jroc_flips',watchlist:'jroc_watchlist',alerts:'jroc_alerts',notifications:'jroc_notifications',connections:'jroc_connections',settings:'jroc_settings',checklist:'jroc_checklist',expenses:'jroc_expenses',scripts:'jroc_scripts',team:'jroc_team',teamSettings:'jroc_team_settings'};
+
+    async function dbGet(collection, id) { try { const d = await SDK.get(collection, id); return d?.data || null; } catch(e) { return null; } }
+    async function dbList(collection) { try { const r = await SDK.list(collection); return r?.documents?.map(d=>{const item = {...d.data}; item._id = d.entityType; return item;}) || []; } catch(e) { return []; } }
+    async function dbSet(collection, id, data) { try { await SDK.upsert(collection, id, data); } catch(e) { console.error('dbSet error', e); } }
+    async function dbDel(collection, id) { try { await SDK.delete(collection, id); } catch(e) { console.error('dbDel error', e); } }
+    async function dbPush(collection, data) { const id = crypto.randomUUID(); await dbSet(collection, id, {...data, createdAt: new Date().toISOString()}); return id; }
+
+    // ===== PLATFORM FEES =====
+    const PLATFORM_FEES = {'eBay':13.25,'Amazon':15,'Poshmark':20,'Mercari':10,'Facebook':5,'Depop':10,'Etsy':10.25,'OfferUp':12.9,'StockX':9.5,'Grailed':9};
+
+    // ===== TOAST =====
+    function showToast(msg,type='success'){const t=document.createElement('div');t.className='toast';const c={success:['rgba(0,230,118,0.15)','#00e676'],error:['rgba(244,67,54,0.15)','#f44336'],info:['rgba(212,175,55,0.15)','#d4af37']};const cl=c[type]||c.success;t.style.cssText=`background:${cl[0]};color:${cl[1]};border:1px solid ${cl[1]}30`;t.textContent=msg;document.body.appendChild(t);setTimeout(()=>{if(t.parentNode)t.remove()},3500)}
+
+    // ===== NOTIFICATION HELPERS =====
+    async function pushNotif(title,message,type='info'){await dbPush(COLLECTIONS.notifications,{title,message,type,read:false});await renderNotifBadge()}
+    async function renderNotifBadge(){try{const notifs=await dbList(COLLECTIONS.notifications);const unread=notifs.filter(n=>!n.read).length;const badge=document.getElementById('notif-badge');if(unread>0){badge.textContent=unread;badge.classList.remove('hidden')}else{badge.classList.add('hidden')}}catch(e){}}
+    async function renderNotifDropdown(){const notifs=await dbList(COLLECTIONS.notifications);const list=document.getElementById('notif-list');if(!notifs.length){list.innerHTML='<div class="p-4 text-center text-xs text-jtext-600">No notifications</div>';return}
+    list.innerHTML=notifs.slice(-5).reverse().map(n=>`<div class="notif-item ${n.read?'':'unread'}" data-npage="notifications"><span class="text-lg flex-shrink-0">${n.type==='sale'?'💰':n.type==='alert'?'⚠️':'ℹ️'}</span><div class="flex-1 min-w-0"><div class="text-xs font-semibold truncate">${escapeHtml(n.title||'')}</div><div class="text-[11px] text-jtext-600 truncate">${escapeHtml(n.message||'')}</div></div></div>`).join('')}
+    async function renderFullNotif(){const notifs=await dbList(COLLECTIONS.notifications);const el=document.getElementById('notif-full-list');if(!notifs.length){el.innerHTML='<div class="empty-state"><div class="text-3xl mb-2">🔔</div><h3 class="text-base font-bold mb-1">You\'re all caught up!</h3><p class="text-sm text-jtext-400">No notifications yet.</p></div>';return}
+    el.innerHTML=notifs.reverse().map(n=>`<div class="glass-card-static p-4 flex items-center gap-3 mb-2 ${n.read?'':'border-l-2'}" style="${n.read?'':'border-left-color:#d4af37'}"><span class="text-xl flex-shrink-0">${n.type==='sale'?'💰':'ℹ️'}</span><div class="flex-1"><div class="text-sm font-semibold">${escapeHtml(n.title||'')}</div><div class="text-xs text-jtext-400">${escapeHtml(n.message||'')}</div></div></div>`).join('')}
+
+    // ===== HTML ESCAPE HELPER =====
+    function escapeHtml(str){if(!str)return '';const d=document.createElement('div');d.textContent=str;return d.innerHTML}
+
+    // ===== SPA ROUTING =====
+    const allPages=['home','dashboard','admin','start-search','compare-prices','deal-checker','upc-lookup','receipt-scanner','vehicle-checker','phone-checker','price-tracker','appraisal','billing','marketplace','leaderboard','notifications','inventory','pricing-calc','tax-reports','video-scripts','team'];
+    function navigateTo(page){
+      if(!allPages.includes(page))return;
+      allPages.forEach(p=>{const el=document.getElementById('page-'+p);if(el)el.classList.remove('active')});
+      const target=document.getElementById('page-'+page);if(target)target.classList.add('active');
+      document.querySelectorAll('#desktop-nav > .nav-link[data-page], #desktop-nav > .nav-item-mega .nav-link[data-page]').forEach(l=>l.classList.remove('active'));
+      document.querySelectorAll(`#desktop-nav .nav-link[data-page="${page}"]`).forEach(l=>l.classList.add('active'));
+      document.querySelectorAll('.mobile-tab').forEach(t=>t.classList.remove('active'));
+      const tabMap={home:'home',dashboard:'dashboard','start-search':'start-search',marketplace:'marketplace'};
+      if(tabMap[page]){document.querySelectorAll(`.mobile-tab[data-mtab="${tabMap[page]}"]`).forEach(t=>t.classList.add('active'))}
+      window.scrollTo({top:0,behavior:'smooth'});
+      document.getElementById('mobile-menu').classList.add('hidden');
+      closeMoreSheet();
+      document.getElementById('dash-sidebar').classList.remove('mobile-open');
+      if(document.getElementById('admin-sidebar'))document.getElementById('admin-sidebar').classList.remove('mobile-open');
+      if(page==='dashboard')renderDashboard();
+      if(page==='inventory')renderInventory();
+      if(page==='notifications')renderFullNotif();
+      if(page==='billing')renderBilling();
+      if(page==='admin')renderAdminTab(currentAdminTab);
+      if(page==='price-tracker')renderTracker();
+      if(page==='leaderboard')renderLeaderboard();
+      if(page==='marketplace')renderMarketplace();
+      if(page==='tax-reports')renderTaxTab(currentTaxTab);
+      if(page==='video-scripts')renderSavedScripts();
+      if(page==='team')renderTeamPage();
+      RI();
+    }
+    document.querySelectorAll('#desktop-nav > .nav-link[data-page]').forEach(l=>{l.addEventListener('click',()=>navigateTo(l.dataset.page))});
+    document.addEventListener('click',e=>{const el=e.target.closest('[data-page]');if(el&&!el.closest('#desktop-nav')&&!el.closest('.mobile-tab')&&!el.closest('[data-dash]')){const p=el.dataset.page;if(p&&allPages.includes(p))navigateTo(p)}});
+    document.getElementById('logo-link').addEventListener('click',()=>navigateTo('home'));
+    document.getElementById('get-started-btn').addEventListener('click',()=>navigateTo('dashboard'));
+    document.getElementById('hero-launch-btn').addEventListener('click',()=>navigateTo('dashboard'));
+    document.getElementById('hero-demo-btn').addEventListener('click',()=>showToast('Demo coming soon!','info'));
+    document.getElementById('mobile-menu-btn').addEventListener('click',()=>{document.getElementById('mobile-menu').classList.remove('hidden');RI()});
+    document.getElementById('mobile-close-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('hidden'));
+    document.querySelectorAll('.mobile-tab[data-mtab]').forEach(btn=>{btn.addEventListener('click',()=>navigateTo(btn.dataset.mtab))});
+
+    function closeMoreSheet(){document.getElementById('more-sheet').classList.remove('open');document.getElementById('more-sheet-overlay').classList.remove('open')}
+    document.getElementById('more-tab-btn').addEventListener('click',()=>{const sheet=document.getElementById('more-sheet');const overlay=document.getElementById('more-sheet-overlay');const isOpen=sheet.classList.contains('open');if(isOpen){closeMoreSheet()}else{sheet.classList.add('open');overlay.classList.add('open')}});
+    document.getElementById('more-sheet-overlay').addEventListener('click',closeMoreSheet);
+
+    document.querySelectorAll('.pricing-choose-btn').forEach(b=>{b.addEventListener('click',()=>showToast('Plan selection saved!','success'))});
+
+    // Mobile nav items
+    (function(){const c=document.getElementById('mobile-nav-items');const items=[{l:'Home',p:'home'},{l:'Dashboard',p:'dashboard'},{l:'Marketplace',p:'marketplace'},{l:'Inventory',p:'inventory'},{l:'Search',p:'start-search'},{l:'Pricing Calculator',p:'pricing-calc'},{l:'Tax & Reports',p:'tax-reports'},{l:'Video Scripts',p:'video-scripts'},{l:'Team',p:'team'},{l:'Deal Checker',p:'deal-checker'},{l:'Compare Prices',p:'compare-prices'},{l:'Price Tracker',p:'price-tracker'},{l:'UPC Lookup',p:'upc-lookup'},{l:'Leaderboard',p:'leaderboard'},{l:'Admin',p:'admin'},{l:'Billing',p:'billing'}];items.forEach(i=>{const a=document.createElement('span');a.className='block px-4 py-3 rounded-xl text-base font-medium cursor-pointer text-jtext-400 hover:text-jgold-400 hover:bg-jgold-100 transition-colors';a.textContent=i.l;a.addEventListener('click',()=>navigateTo(i.p));c.appendChild(a)})})();
+    // More sheet
+    (function(){const grid=document.getElementById('more-sheet-grid');const items=[{icon:'🏆',label:'Leaderboard',page:'leaderboard'},{icon:'📦',label:'Inventory',page:'inventory'},{icon:'🔔',label:'Notifications',page:'notifications'},{icon:'🔍',label:'Search',page:'start-search'},{icon:'💳',label:'Billing',page:'billing'},{icon:'📊',label:'Pricing Calc',page:'pricing-calc'},{icon:'🧾',label:'Tax & Reports',page:'tax-reports'},{icon:'🎥',label:'Video Scripts',page:'video-scripts'},{icon:'👥',label:'Team',page:'team'},{icon:'⚙️',label:'Admin',page:'admin'},{icon:'🚗',label:'Vehicle',page:'vehicle-checker'},{icon:'📱',label:'Phone',page:'phone-checker'}];items.forEach(i=>{const d=document.createElement('div');d.className='flex flex-col items-center gap-1 p-3 rounded-xl cursor-pointer hover:bg-jgold-100';d.innerHTML=`<span class="text-xl">${i.icon}</span><span class="text-xs text-jtext-400">${i.label}</span>`;d.addEventListener('click',()=>navigateTo(i.page));grid.appendChild(d)})})();
+
+    // Back to top
+    const btt=document.getElementById('back-to-top-btn');
+    window.addEventListener('scroll',()=>{btt.classList.toggle('visible',window.scrollY>400)},{passive:true});
+    btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Notification bell
+    document.getElementById('notif-bell-btn').addEventListener('click',e=>{e.stopPropagation();const dd=document.getElementById('notif-dropdown');dd.classList.toggle('open');if(dd.classList.contains('open'))renderNotifDropdown()});
+    document.addEventListener('click',e=>{if(!e.target.closest('#notif-bell-wrap'))document.getElementById('notif-dropdown').classList.remove('open')});
+    document.getElementById('mark-all-read-btn').addEventListener('click',async()=>{const notifs=await dbList(COLLECTIONS.notifications);for(const n of notifs){const {_id, ...cleanData} = n;await dbSet(COLLECTIONS.notifications,_id,{...cleanData,read:true})}await renderNotifBadge();renderNotifDropdown();showToast('All read','success')});
+
+    // Particles
+    (function(){const c=document.getElementById('hero-particles');for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*8+'s';p.style.animationDuration=(6+Math.random()*6)+'s';c.appendChild(p)}})();
+
+    // ===== HOME STATS =====
+    async function renderHomeStats(){
+      const flips=await dbList(COLLECTIONS.flips);const listings=await dbList(COLLECTIONS.listings);const inv=await dbList(COLLECTIONS.inventory);
+      const rev=flips.reduce((s,f)=>s+(Number(f.sellPrice)||0),0);
+      const grid=document.getElementById('home-stats-grid');
+      grid.innerHTML=`
+        <div class="text-center"><div class="text-2xl md:text-3xl font-extrabold text-jgold-400 tabular-nums">${listings.length||'—'}</div><div class="text-xs text-jtext-400 mt-1">Listings Created</div></div>
+        <div class="text-center"><div class="text-2xl md:text-3xl font-extrabold text-jpurple-400 tabular-nums">${Object.keys(PLATFORM_FEES).length}</div><div class="text-xs text-jtext-400 mt-1">Platforms Supported</div></div>
+        <div class="text-center"><div class="text-2xl md:text-3xl font-extrabold text-jgreen-400 tabular-nums">$${rev?rev.toLocaleString():'0'}</div><div class="text-xs text-jtext-400 mt-1">Revenue Tracked</div></div>
+        <div class="text-center"><div class="text-2xl md:text-3xl font-extrabold text-jorange-400 tabular-nums">${inv.length||'—'}</div><div class="text-xs text-jtext-400 mt-1">Inventory Items</div></div>`;
+    }
+
+    // ===== DASHBOARD =====
+    let currentDashTab='overview';
+    async function renderDashboard(){
+      const user=await dbGet(COLLECTIONS.user,'profile');
+      if(user){document.getElementById('dash-username').textContent=user.name||'User';document.getElementById('dash-avatar').textContent=(user.name||'U')[0].toUpperCase();document.getElementById('dash-badge').textContent=user.category||'Pro'}
+      const dc=document.getElementById('dash-content');
+      if(currentDashTab==='overview'){
+        const flips=await dbList(COLLECTIONS.flips);const listings=await dbList(COLLECTIONS.listings);const inv=await dbList(COLLECTIONS.inventory);
+        const rev=flips.reduce((s,f)=>s+(Number(f.sellPrice)||0),0);
+        const profit=flips.reduce((s,f)=>s+((Number(f.sellPrice)||0)-(Number(f.buyPrice)||0)),0);
+        const margin=rev>0?((profit/rev)*100).toFixed(1):0;
+        dc.innerHTML=`
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="glass-card p-4 stat-card anim-in"><div class="flex items-center justify-between mb-3"><span class="text-xs text-jtext-400 font-medium">Total Revenue</span><i data-lucide="dollar-sign" class="w-4 h-4 text-jgreen-400"></i></div><div class="text-xl font-extrabold text-jgreen-400 tabular-nums">$${rev.toLocaleString()}</div></div>
+          <div class="glass-card p-4 stat-card anim-in"><div class="flex items-center justify-between mb-3"><span class="text-xs text-jtext-400 font-medium">Active Listings</span><i data-lucide="list" class="w-4 h-4 text-jgold-400"></i></div><div class="text-xl font-extrabold text-jgold-400 tabular-nums">${listings.length}</div></div>
+          <div class="glass-card p-4 stat-card anim-in"><div class="flex items-center justify-between mb-3"><span class="text-xs text-jtext-400 font-medium">Items Flipped</span><i data-lucide="repeat" class="w-4 h-4 text-jpurple-400"></i></div><div class="text-xl font-extrabold text-jpurple-400 tabular-nums">${flips.length}</div></div>
+          <div class="glass-card p-4 stat-card anim-in"><div class="flex items-center justify-between mb-3"><span class="text-xs text-jtext-400 font-medium">Net Profit</span><i data-lucide="trending-up" class="w-4 h-4 text-jgreen-400"></i></div><div class="text-xl font-extrabold text-jgreen-400 tabular-nums">$${profit.toLocaleString()}</div><div class="text-xs text-jtext-400 mt-1">${margin}% margin</div></div>
+        </div>
+        ${flips.length===0&&listings.length===0?`<div class="empty-state mb-6"><div class="text-3xl mb-2">📊</div><h3 class="text-base font-bold mb-1">No data yet</h3><p class="text-sm text-jtext-400 mb-4">Track your first sale to see analytics here.</p><button class="gradient-btn px-6 py-2 text-sm" id="dash-add-flip-cta">Add Your First Flip</button></div>`:''}
+        <div class="glass-card-static p-5 mb-6">
+          <h3 class="text-sm font-semibold mb-4">Recent Flips</h3>
+          ${flips.length?`<div class="overflow-x-auto" style="-webkit-overflow-scrolling:touch"><table class="w-full text-sm" style="min-width:600px"><thead><tr class="text-left text-xs text-jtext-600 uppercase" style="border-bottom:1px solid rgba(212,175,55,0.08)"><th class="py-2 px-3">Item</th><th class="py-2 px-3">Buy</th><th class="py-2 px-3">Sell</th><th class="py-2 px-3">Profit</th><th class="py-2 px-3">Platform</th><th class="py-2 px-3"></th></tr></thead><tbody>${flips.slice(-10).reverse().map(f=>{const p=(Number(f.sellPrice)||0)-(Number(f.buyPrice)||0);const roi=Number(f.buyPrice)>0?((p/Number(f.buyPrice))*100).toFixed(0):0;return`<tr style="border-bottom:1px solid rgba(212,175,55,0.04)"><td class="py-2 px-3">${escapeHtml(f.item||'—')}</td><td class="py-2 px-3 tabular-nums">$${Number(f.buyPrice||0).toFixed(2)}</td><td class="py-2 px-3 tabular-nums">$${Number(f.sellPrice||0).toFixed(2)}</td><td class="py-2 px-3 tabular-nums font-bold ${p>=0?'text-jgreen-400':'text-jred-400'}">$${p.toFixed(2)} (${roi}%)</td><td class="py-2 px-3 text-xs">${escapeHtml(f.platform||'—')}</td><td class="py-2 px-3"><button class="text-xs text-jred-400 hover:underline del-flip-btn" data-fid="${f._id}">Delete</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty-state"><div class="text-3xl mb-2">🔄</div><p class="text-sm text-jtext-400">No flips tracked yet. Add your first flip!</p></div>`}
+        </div>`;
+        RI();
+        const addFlipCta=document.getElementById('dash-add-flip-cta');
+        if(addFlipCta)addFlipCta.addEventListener('click',()=>document.getElementById('flip-modal').classList.remove('hidden'));
+        document.querySelectorAll('.del-flip-btn').forEach(b=>{b.addEventListener('click',async()=>{if(confirm('Delete this flip?')){await dbDel(COLLECTIONS.flips,b.dataset.fid);renderDashboard();showToast('Flip deleted','info')}})});
+      } else if(currentDashTab==='listings'){
+        const listings=await dbList(COLLECTIONS.listings);
+        dc.innerHTML=`<div class="flex items-center justify-between mb-4"><h2 class="text-lg font-bold">My Listings</h2><button class="gradient-btn px-4 py-2 text-sm" id="gen-listing-btn"><span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> AI Generate</span></button></div>
+        ${listings.length?`<div class="space-y-3">${listings.map(l=>`<div class="glass-card-static p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"><div class="flex-1 min-w-0"><h4 class="text-sm font-semibold truncate">${escapeHtml(l.title||'Untitled')}</h4><p class="text-xs text-jtext-400 mt-1 line-clamp-2">${escapeHtml(l.description||'')}</p><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs px-2 py-0.5 rounded-full" style="background:rgba(212,175,55,0.1);color:#d4af37">${escapeHtml(l.platform||'eBay')}</span><span class="text-xs text-jgold-400 font-bold tabular-nums">$${Number(l.price||0).toFixed(2)}</span></div></div><button class="text-xs text-jred-400 hover:underline del-listing-btn flex-shrink-0" data-lid="${l._id}">Delete</button></div>`).join('')}</div>`:`<div class="empty-state"><div class="text-3xl mb-2">📝</div><h3 class="text-base font-bold mb-1">No listings yet</h3><p class="text-sm text-jtext-400 mb-4">Generate your first AI listing!</p></div>`}`;
+        RI();
+        const glb=document.getElementById('gen-listing-btn');
+        if(glb)glb.addEventListener('click',()=>showGenListingModal());
+        document.querySelectorAll('.del-listing-btn').forEach(b=>{b.addEventListener('click',async()=>{if(confirm('Delete this listing?')){await dbDel(COLLECTIONS.listings,b.dataset.lid);renderDashboard();showToast('Listing deleted','info')}})});
+      } else if(currentDashTab==='flips'){
+        const flips=await dbList(COLLECTIONS.flips);
+        dc.innerHTML=`<div class="flex items-center justify-between mb-4"><h2 class="text-lg font-bold">Flip Tracker</h2><button class="gradient-btn px-4 py-2 text-sm" id="add-flip-btn2"><span class="flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Add Flip</span></button></div>`;
+        RI();
+        document.getElementById('add-flip-btn2').addEventListener('click',()=>document.getElementById('flip-modal').classList.remove('hidden'));
+        if(!flips.length){dc.innerHTML+=`<div class="empty-state"><div class="text-3xl mb-2">🔄</div><h3 class="text-base font-bold mb-1">No flips tracked yet</h3><p class="text-sm text-jtext-400 mb-4">Add your first flip to start tracking profit.</p></div>`}
+        else{
+          const invested=flips.reduce((s,f)=>s+(Number(f.buyPrice)||0),0);const rev=flips.reduce((s,f)=>s+(Number(f.sellPrice)||0),0);const prof=rev-invested;
+          dc.innerHTML+=`<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Invested</div><div class="text-lg font-extrabold tabular-nums">$${invested.toLocaleString()}</div></div><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Revenue</div><div class="text-lg font-extrabold text-jgold-400 tabular-nums">$${rev.toLocaleString()}</div></div><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Profit</div><div class="text-lg font-extrabold ${prof>=0?'text-jgreen-400':'text-jred-400'} tabular-nums">$${prof.toLocaleString()}</div></div><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Avg ROI</div><div class="text-lg font-extrabold text-jpurple-400 tabular-nums">${invested>0?((prof/invested)*100).toFixed(0):0}%</div></div></div>`;
+          RI();
+        }
+      }
+    }
+    document.querySelectorAll('[data-dash]').forEach(l=>{l.addEventListener('click',()=>{document.querySelectorAll('[data-dash]').forEach(x=>x.classList.remove('active'));l.classList.add('active');currentDashTab=l.dataset.dash;renderDashboard();document.getElementById('dash-sidebar').classList.remove('mobile-open')})});
+    document.getElementById('dash-sidebar-toggle').addEventListener('click',()=>{const sidebar=document.getElementById('dash-sidebar');sidebar.classList.toggle('mobile-open');RI()});
+
+    // AI Generate Listing Modal
+    function showGenListingModal(){
+      const m=document.getElementById('generic-modal');const c=document.getElementById('generic-modal-content');
+      c.innerHTML=`<div class="flex items-center justify-between mb-4"><h2 class="text-lg font-bold gradient-text">AI Listing Generator</h2><button class="p-1 text-jtext-400 hover:text-jtext-100" id="close-gen-modal"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+      <div class="space-y-3"><div><label class="text-xs text-jtext-400 font-medium block mb-1">Product Name</label><input type="text" id="gen-product" placeholder="e.g., iPhone 14 Pro 256GB" /></div><div class="grid grid-cols-2 gap-3 grid-2col-mobile"><div><label class="text-xs text-jtext-400 font-medium block mb-1">Price ($)</label><input type="number" id="gen-price" placeholder="499" /></div><div><label class="text-xs text-jtext-400 font-medium block mb-1">Platform</label><select id="gen-platform"><option>eBay</option><option>Amazon</option><option>Facebook</option><option>Poshmark</option><option>Mercari</option></select></div></div><div><label class="text-xs text-jtext-400 font-medium block mb-1">Condition</label><select id="gen-condition"><option>New</option><option>Like New</option><option>Good</option><option>Fair</option></select></div><button class="gradient-btn w-full py-3 text-sm" id="gen-ai-btn"><span class="flex items-center justify-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Generate with AI</span></button><div id="gen-ai-output" class="mt-4"></div></div>`;
+      m.classList.remove('hidden');RI();
+      document.getElementById('close-gen-modal').addEventListener('click',()=>m.classList.add('hidden'));
+      document.getElementById('gen-ai-btn').addEventListener('click',async()=>{
+        const product=document.getElementById('gen-product').value.trim();if(!product){showToast('Enter product name','error');return}
+        const price=document.getElementById('gen-price').value;const platform=document.getElementById('gen-platform').value;const condition=document.getElementById('gen-condition').value;
+        const out=document.getElementById('gen-ai-output');out.innerHTML='<div class="flex items-center gap-2"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Generating listing...</span></div>';
+        const btn=document.getElementById('gen-ai-btn');btn.disabled=true;
+        try{const res=await AppSDK.ai.chat({messages:[{role:'system',content:'You are a professional eBay/Amazon listing writer. Generate a compelling product listing. Return JSON: {title, description, keywords}. ONLY valid JSON.'},{role:'user',content:`Product: ${product}, Price: $${price||'TBD'}, Platform: ${platform}, Condition: ${condition}`}]});
+          let data={};try{const cleaned=res.content.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim();data=JSON.parse(cleaned)}catch{data={title:product,description:res.content,keywords:product}}
+          out.innerHTML=`<div class="glass-card-static p-4 mb-3"><h4 class="text-sm font-bold mb-1">${escapeHtml(data.title||product)}</h4><p class="text-xs text-jtext-400 mt-2">${escapeHtml(data.description||'')}</p>${data.keywords?`<div class="text-xs text-jgold-400 mt-2">Keywords: ${escapeHtml(data.keywords)}</div>`:''}</div><button class="gradient-btn w-full py-2 text-sm" id="save-gen-listing">Save Listing</button>`;
+          document.getElementById('save-gen-listing').addEventListener('click',async()=>{await dbPush(COLLECTIONS.listings,{title:data.title||product,description:data.description||'',price:Number(price)||0,platform,condition,keywords:data.keywords||''});await pushNotif('Listing Created',`"${data.title||product}" saved`,'listing');m.classList.add('hidden');showToast('Listing saved!','success');renderDashboard()});
+        }catch(e){out.innerHTML='<p class="text-sm text-jtext-400">AI encountered an issue. Saving basic listing instead.</p><button class="gradient-btn w-full py-2 text-sm mt-2" id="save-basic-listing">Save Basic Listing</button>';
+          document.getElementById('save-basic-listing').addEventListener('click',async()=>{await dbPush(COLLECTIONS.listings,{title:product,description:'',price:Number(price)||0,platform,condition});m.classList.add('hidden');showToast('Listing saved!','success');renderDashboard()})
+        }finally{btn.disabled=false}
+      });
+    }
+
+    // ===== FLIP MODAL =====
+    document.getElementById('close-flip-modal').addEventListener('click',()=>document.getElementById('flip-modal').classList.add('hidden'));
+    document.getElementById('flip-modal').addEventListener('click',function(e){if(e.target===this)this.classList.add('hidden')});
+    document.getElementById('save-flip-btn').addEventListener('click',async()=>{
+      const item=document.getElementById('flip-m-item').value.trim();if(!item){showToast('Enter item name','error');return}
+      await dbPush(COLLECTIONS.flips,{item,buyPrice:document.getElementById('flip-m-buy').value||0,sellPrice:document.getElementById('flip-m-sell').value||0,platform:document.getElementById('flip-m-plat').value,days:document.getElementById('flip-m-days').value||0,notes:document.getElementById('flip-m-notes').value});
+      await pushNotif('Flip Recorded',`"${item}" flip saved`,'sale');
+      document.getElementById('flip-modal').classList.add('hidden');showToast('Flip saved!','success');
+      ['flip-m-item','flip-m-buy','flip-m-sell','flip-m-days','flip-m-notes'].forEach(id=>document.getElementById(id).value='');
+      renderDashboard();renderHomeStats();
+    });
+
+    // ===== INVENTORY =====
+    document.getElementById('inv-add-btn').addEventListener('click',()=>{document.getElementById('inv-modal').classList.remove('hidden');RI()});
+    document.getElementById('close-inv-modal').addEventListener('click',()=>document.getElementById('inv-modal').classList.add('hidden'));
+    document.getElementById('inv-modal').addEventListener('click',function(e){if(e.target===this)this.classList.add('hidden')});
+    document.getElementById('save-inv-btn').addEventListener('click',async()=>{
+      const name=document.getElementById('inv-m-name').value.trim();if(!name){showToast('Enter product name','error');return}
+      await dbPush(COLLECTIONS.inventory,{name,sku:document.getElementById('inv-m-sku').value||`JR-${Date.now().toString().slice(-4)}`,qty:Number(document.getElementById('inv-m-qty').value)||1,buyPrice:Number(document.getElementById('inv-m-buy').value)||0,listPrice:Number(document.getElementById('inv-m-list').value)||0,condition:document.getElementById('inv-m-cond').value});
+      await pushNotif('Inventory Updated',`"${name}" added to inventory`,'info');
+      document.getElementById('inv-modal').classList.add('hidden');showToast('Item added!','success');
+      ['inv-m-name','inv-m-sku','inv-m-qty','inv-m-buy','inv-m-list'].forEach(id=>document.getElementById(id).value='');
+      renderInventory();
+    });
+    async function renderInventory(){
+      const items=await dbList(COLLECTIONS.inventory);const sg=document.getElementById('inv-stats-grid');
+      const totalVal=items.reduce((s,i)=>s+(Number(i.listPrice)||0)*(Number(i.qty)||0),0);const lowStock=items.filter(i=>(Number(i.qty)||0)<=2).length;
+      sg.innerHTML=`<div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Total SKUs</div><div class="text-lg font-extrabold tabular-nums">${items.length}</div></div><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Total Value</div><div class="text-lg font-extrabold text-jgold-400 tabular-nums">$${totalVal.toLocaleString()}</div></div><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Low Stock</div><div class="text-lg font-extrabold text-jred-400 tabular-nums">${lowStock}</div></div><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Total Qty</div><div class="text-lg font-extrabold tabular-nums">${items.reduce((s,i)=>s+(Number(i.qty)||0),0)}</div></div>`;
+      const wrap=document.getElementById('inv-table-wrap');
+      if(!items.length){wrap.innerHTML=`<div class="empty-state"><div class="text-3xl mb-2">📦</div><h3 class="text-base font-bold mb-1">Inventory is empty</h3><p class="text-sm text-jtext-400 mb-4">Add your first item to start tracking.</p></div>`;return}
+      wrap.innerHTML=`<div class="glass-card-static overflow-hidden"><div class="overflow-x-auto" style="-webkit-overflow-scrolling:touch"><table class="w-full text-sm" style="min-width:600px"><thead><tr class="text-left text-xs text-jtext-600 uppercase" style="border-bottom:1px solid rgba(212,175,55,0.1)"><th class="py-2 px-3">SKU</th><th class="py-2 px-3">Product</th><th class="py-2 px-3">Qty</th><th class="py-2 px-3">Buy</th><th class="py-2 px-3">List</th><th class="py-2 px-3">Profit</th><th class="py-2 px-3"></th></tr></thead><tbody>${items.map(i=>{const p=(Number(i.listPrice)||0)-(Number(i.buyPrice)||0);return`<tr style="border-bottom:1px solid rgba(212,175,55,0.04)"><td class="py-2 px-3 font-mono text-xs text-jgold-400">${escapeHtml(i.sku||'—')}</td><td class="py-2 px-3 text-sm font-semibold">${escapeHtml(i.name)}</td><td class="py-2 px-3 tabular-nums">${i.qty||0}</td><td class="py-2 px-3 tabular-nums">$${Number(i.buyPrice||0).toFixed(2)}</td><td class="py-2 px-3 tabular-nums">$${Number(i.listPrice||0).toFixed(2)}</td><td class="py-2 px-3 tabular-nums font-bold ${p>=0?'text-jgreen-400':'text-jred-400'}">$${p.toFixed(2)}</td><td class="py-2 px-3"><button class="text-xs text-jred-400 hover:underline del-inv-btn" data-iid="${i._id}">Del</button></td></tr>`}).join('')}</tbody></table></div></div>`;
+      document.querySelectorAll('.del-inv-btn').forEach(b=>{b.addEventListener('click',async()=>{if(confirm('Delete this item?')){await dbDel(COLLECTIONS.inventory,b.dataset.iid);renderInventory();showToast('Item deleted','info')}})});
+    }
+
+    // ===== PRICING CALCULATOR =====
+    document.getElementById('calc-margin').addEventListener('input',function(){document.getElementById('calc-margin-val').textContent=this.value+'%'});
+    document.getElementById('calc-btn').addEventListener('click',function(){
+      const cost=Number(document.getElementById('calc-cost').value)||0;const ship=Number(document.getElementById('calc-ship').value)||0;const platform=document.getElementById('calc-platform').value;const margin=Number(document.getElementById('calc-margin').value)||30;
+      const fee=PLATFORM_FEES[platform]||13.25;const totalCost=cost+ship;const divisor=1-margin/100-fee/100;
+      if(divisor<=0){document.getElementById('calc-results').innerHTML='<div class="empty-state"><div class="text-3xl mb-2">⚠️</div><p class="text-sm text-jred-400">Target margin + platform fee exceeds 100%.</p></div>';return}
+      const listPrice=totalCost/divisor;const feeAmt=listPrice*(fee/100);const netProfit=listPrice-totalCost-feeAmt;const breakEven=totalCost/(1-fee/100);
+      document.getElementById('calc-results').innerHTML=`<div class="space-y-4"><div class="text-center p-4 rounded-xl" style="background:rgba(0,230,118,0.05)"><div class="text-xs text-jtext-400 uppercase mb-1">Recommended Price</div><div class="text-3xl font-extrabold text-jgreen-400 tabular-nums">$${listPrice.toFixed(2)}</div></div><div class="grid grid-cols-2 gap-3"><div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Net Profit</div><div class="text-sm font-bold text-jgreen-400 tabular-nums">$${netProfit.toFixed(2)}</div></div><div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Margin</div><div class="text-sm font-bold tabular-nums">${margin}%</div></div><div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">${escapeHtml(platform)} Fee</div><div class="text-sm font-bold text-jorange-400 tabular-nums">$${feeAmt.toFixed(2)} (${fee}%)</div></div><div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Break-even</div><div class="text-sm font-bold tabular-nums">$${breakEven.toFixed(2)}</div></div></div></div>`;
+    });
+
+    // ===== MARKETPLACE =====
+    const marketplaceDeals=[{title:'iPhone 14 Pro Max 256GB',cat:'Electronics',platform:'eBay',price:689,orig:999,cond:'Like New',roi:19},{title:'Nike Dunk Low Panda',cat:'Sneakers',platform:'StockX',price:125,orig:180,cond:'Deadstock',roi:40},{title:'PS5 Slim Digital',cat:'Electronics',platform:'Amazon',price:349,orig:449,cond:'New',roi:20},{title:'Air Jordan 1 Retro Chicago',cat:'Sneakers',platform:'GOAT',price:380,orig:520,cond:'VNDS',roi:32},{title:'MacBook Air M2 13"',cat:'Electronics',platform:'Amazon',price:849,orig:1099,cond:'New',roi:18},{title:'Supreme Box Logo Hoodie',cat:'Clothing',platform:'Poshmark',price:320,orig:480,cond:'Like New',roi:41}];
+    function renderMarketplace(){
+      const searchVal=(document.getElementById('mkt-search').value||'').toLowerCase().trim();const catVal=document.getElementById('mkt-cat-select').value;const sortVal=document.getElementById('mkt-sort-select').value;
+      let deals=[...marketplaceDeals];if(searchVal)deals=deals.filter(d=>d.title.toLowerCase().includes(searchVal));if(catVal!=='All')deals=deals.filter(d=>d.cat===catVal);if(sortVal==='roi')deals.sort((a,b)=>b.roi-a.roi);
+      const emojis={Electronics:'📱',Sneakers:'👟',Cards:'🃏',Clothing:'👔'};const grid=document.getElementById('mkt-grid');
+      if(!deals.length){grid.innerHTML='<div class="empty-state col-span-full"><div class="text-3xl mb-2">🔍</div><p class="text-sm text-jtext-400">No deals match.</p></div>';return}
+      grid.innerHTML=deals.map(d=>{const save=d.orig-d.price;const pct=Math.round(save/d.orig*100);return`<div class="glass-card p-4"><div class="w-full h-28 rounded-lg mb-3 flex items-center justify-center text-4xl" style="background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(155,89,182,0.08))">${emojis[d.cat]||'📦'}</div><h4 class="text-sm font-semibold mb-1 truncate">${escapeHtml(d.title)}</h4><div class="flex items-center gap-2 text-xs text-jtext-400 mb-2"><span>${escapeHtml(d.platform)}</span><span class="px-2 py-0.5 rounded-full" style="background:rgba(212,175,55,0.06)">${escapeHtml(d.cond)}</span></div><div class="flex items-center gap-2 mt-2"><span class="text-lg font-extrabold text-jgold-400 tabular-nums">$${d.price}</span><span class="text-xs text-jtext-600 line-through tabular-nums">$${d.orig}</span></div><div class="text-xs text-jgreen-400 font-medium">Save $${save} (${pct}% off) · ROI ${d.roi}%</div><button class="gradient-btn w-full py-2 text-xs mt-3 add-watchlist-btn" data-wtitle="${escapeHtml(d.title)}" data-wprice="${d.price}">Add to Watchlist</button></div>`}).join('');
+      document.querySelectorAll('.add-watchlist-btn').forEach(b=>{b.addEventListener('click',async()=>{await dbPush(COLLECTIONS.watchlist,{itemName:b.dataset.wtitle,currentPrice:Number(b.dataset.wprice)});showToast(`Added to watchlist!`)})});
+    }
+    document.getElementById('mkt-search').addEventListener('input',()=>renderMarketplace());
+    document.getElementById('mkt-cat-select').addEventListener('change',()=>renderMarketplace());
+    document.getElementById('mkt-sort-select').addEventListener('change',()=>renderMarketplace());
+
+    // ===== LEADERBOARD =====
+    function renderLeaderboard(){const sellers=[{rank:1,name:'CrateKing',sales:2847,revenue:'$214K',xp:'48,200'},{rank:2,name:'FlipQueen',sales:2102,revenue:'$178K',xp:'41,800'},{rank:3,name:'SneakerSam',sales:1890,revenue:'$156K',xp:'38,500'},{rank:4,name:'VintageVic',sales:1654,revenue:'$124K',xp:'32,100'},{rank:5,name:'TechTrader',sales:1445,revenue:'$112K',xp:'28,900'}];const ri={1:'🥇',2:'🥈',3:'🥉'};document.getElementById('lb-tbody').innerHTML=sellers.map(s=>`<tr style="border-bottom:1px solid rgba(212,175,55,0.04)${s.rank<=3?';background:rgba(212,175,55,0.04)':''}"><td class="py-3 px-3 font-bold">${ri[s.rank]||'#'+s.rank}</td><td class="py-3 px-3 font-semibold">${s.name}</td><td class="py-3 px-3 tabular-nums">${s.sales.toLocaleString()}</td><td class="py-3 px-3 text-jgreen-400 tabular-nums font-semibold">${s.revenue}</td><td class="py-3 px-3 tabular-nums text-jgold-400">${s.xp}</td></tr>`).join('')}
+
+    // ===== PRICE TRACKER =====
+    async function renderTracker(){const watchlist=await dbList(COLLECTIONS.watchlist);document.getElementById('tracker-content').innerHTML=`<div class="glass-card-static p-6 mb-6"><h3 class="text-sm font-semibold mb-4">My Watchlist</h3>${watchlist.length?`<div class="space-y-2">${watchlist.map(w=>`<div class="flex items-center justify-between p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="min-w-0 flex-1"><div class="text-sm font-semibold truncate">${escapeHtml(w.itemName||'Item')}</div></div><div class="flex items-center gap-3 flex-shrink-0"><span class="text-sm font-bold text-jgold-400 tabular-nums">$${Number(w.currentPrice||0).toFixed(2)}</span><button class="text-xs text-jred-400 hover:underline del-watch-btn" data-wid="${w._id}">Remove</button></div></div>`).join('')}</div>`:`<div class="empty-state"><div class="text-3xl mb-2">👀</div><h3 class="text-base font-bold mb-1">Watchlist is empty</h3><p class="text-sm text-jtext-400">Browse deals and add items to track.</p></div>`}</div>`;document.querySelectorAll('.del-watch-btn').forEach(b=>{b.addEventListener('click',async()=>{await dbDel(COLLECTIONS.watchlist,b.dataset.wid);renderTracker();showToast('Removed','info')})})}
+
+    // ===== ADMIN =====
+    let currentAdminTab='overview';
+    function renderAdminTab(tab){
+      currentAdminTab=tab;document.querySelectorAll('#admin-sidebar-links .sidebar-link').forEach(l=>l.classList.toggle('active',l.dataset.atab===tab));
+      const c=document.getElementById('admin-content');
+      if(tab==='overview'){c.innerHTML=`<h1 class="text-xl font-extrabold mb-6 gradient-text">Admin Overview</h1><div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-6"><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Platform</div><div class="text-lg font-extrabold tabular-nums">JROC AI v2.0</div></div><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Storage</div><div class="text-lg font-extrabold text-jgreen-400">AppSDK</div></div><div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Status</div><div class="text-lg font-extrabold text-jgreen-400">Online</div></div></div><div class="glass-card-static p-5"><h3 class="text-sm font-semibold mb-4">System Health</h3><div class="space-y-3"><div><div class="flex justify-between text-xs mb-1"><span class="text-jtext-400">App Performance</span><span class="text-jgreen-400">Excellent</span></div><div class="health-bar"><div class="health-bar-fill progress-bar-anim" style="width:92%;background:#00e676"></div></div></div><div><div class="flex justify-between text-xs mb-1"><span class="text-jtext-400">Data Integrity</span><span class="text-jgreen-400">100%</span></div><div class="health-bar"><div class="health-bar-fill progress-bar-anim" style="width:100%;background:#d4af37"></div></div></div></div></div>`}
+      else if(tab==='connections'){c.innerHTML=`<h1 class="text-xl font-extrabold mb-6 gradient-text">Connections</h1><div class="glass-card-static p-6 mb-6"><h3 class="text-base font-bold mb-4">Supabase Database</h3><div class="space-y-3"><div><label class="text-xs text-jtext-400 font-medium block mb-1">Project URL</label><input type="text" id="sb-url" placeholder="https://your-project.supabase.co" /></div><div><label class="text-xs text-jtext-400 font-medium block mb-1">Anon Key</label><input type="text" id="sb-key" placeholder="eyJhbGciOi..." /></div><button class="gradient-btn px-4 py-2 text-sm" id="sb-save-btn">Save & Connect</button><div class="p-3 rounded-xl mt-3" style="background:rgba(212,175,55,0.04)" id="sb-status"><span class="text-xs text-jtext-400">Status: Not Connected</span></div></div></div>`;RI();(async()=>{const s=await dbGet(COLLECTIONS.settings,'supabase');if(s){document.getElementById('sb-url').value=s.url||'';document.getElementById('sb-key').value=s.key||'';document.getElementById('sb-status').innerHTML='<span class="text-xs text-jgreen-400">Status: ✅ Config Saved</span>'}})();document.getElementById('sb-save-btn').addEventListener('click',async()=>{const url=document.getElementById('sb-url').value.trim();const key=document.getElementById('sb-key').value.trim();if(!url||!key){showToast('Enter both URL and Key','error');return}await dbSet(COLLECTIONS.settings,'supabase',{url,key});document.getElementById('sb-status').innerHTML='<span class="text-xs text-jgreen-400">Status: ✅ Config Saved</span>';showToast('Supabase config saved!','success')})}
+      else if(tab==='api-keys'){c.innerHTML=`<h1 class="text-xl font-extrabold mb-6 gradient-text">API Keys</h1><div class="glass-card-static p-6 space-y-4"><div><label class="text-xs text-jtext-400 font-medium block mb-1">eBay App ID</label><input type="text" id="api-ebay-id" placeholder="Enter eBay App ID" /></div><div><label class="text-xs text-jtext-400 font-medium block mb-1">Stripe Public Key</label><input type="text" id="api-stripe-pk" placeholder="pk_live_..." /></div><button class="gradient-btn px-6 py-2.5 text-sm" id="save-api-keys-btn">Save API Keys</button></div>`;RI();document.getElementById('save-api-keys-btn').addEventListener('click',async()=>{await dbSet(COLLECTIONS.settings,'apiKeys',{ebayId:document.getElementById('api-ebay-id').value,stripePk:document.getElementById('api-stripe-pk').value});showToast('API keys saved!','success')})}
+      else if(tab==='go-live'){c.innerHTML=`<h1 class="text-xl font-extrabold mb-6 gradient-text">Go Live Checklist</h1>`;const steps=[{id:'cl-profile',label:'Create your user profile'},{id:'cl-db-local',label:'Use AppSDK storage (works now)'},{id:'cl-first-inv',label:'Add your first inventory item'},{id:'cl-first-listing',label:'Generate your first AI listing'},{id:'cl-first-sale',label:'Make your first sale 🎉'}];let html='';steps.forEach(s=>{html+=`<label class="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-jgold-100 glass-card-static mb-1" style="flex-direction:row"><input type="checkbox" class="accent-[#d4af37] w-4 h-4 flex-shrink-0 checklist-cb" data-clid="${s.id}" /><span class="text-sm text-jtext-400">${s.label}</span></label>`});c.innerHTML+=html;RI();(async()=>{const cl=await dbGet(COLLECTIONS.checklist,'items')||{};document.querySelectorAll('.checklist-cb').forEach(cb=>{if(cl[cb.dataset.clid])cb.checked=true;cb.addEventListener('change',async()=>{cl[cb.dataset.clid]=cb.checked;await dbSet(COLLECTIONS.checklist,'items',cl)})})})()}
+      RI();
+    }
+    document.getElementById('admin-sidebar-links').addEventListener('click',e=>{const link=e.target.closest('.sidebar-link');if(link&&link.dataset.atab)renderAdminTab(link.dataset.atab)});
+
+    // ===== BILLING =====
+    async function renderBilling(){document.getElementById('billing-content').innerHTML=`<div class="glass-card-static p-6 mb-8 glow-gold" style="border-color:rgba(212,175,55,0.2)"><div class="flex items-center gap-3 mb-2"><span class="px-3 py-1 rounded-full text-xs font-bold" style="background:linear-gradient(135deg,#d4af37,#f5c842);color:#0b0c0f">PRO PLAN — $79/mo</span><span class="text-xs px-2 py-0.5 rounded-full status-active">Active</span></div><div class="text-sm text-jtext-400">Next billing: <strong class="text-jtext-100">September 26, 2026</strong></div></div><div class="glass-card-static p-5"><h2 class="text-base font-bold mb-4">Billing History</h2><div class="empty-state"><div class="text-3xl mb-2">💳</div><p class="text-sm text-jtext-400">Billing history will appear here when connected to Stripe.</p></div></div>`}
+
+    // ===== AI HELPER =====
+    async function aiChat(system,user){if(window.AppSDK&&window.AppSDK.ai&&window.AppSDK.ai.chat){const res=await AppSDK.ai.chat({messages:[{role:'system',content:system},{role:'user',content:user}]});return res.content}return null}
+
+    // Universal Search
+    document.getElementById('universal-search-btn').addEventListener('click',async function(){const q=document.getElementById('universal-search-input').value.trim();if(!q){showToast('Enter a search term','error');return}const grid=document.getElementById('search-results-grid');grid.innerHTML='<div class="col-span-full flex items-center justify-center gap-2 p-8"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Searching...</span></div>';this.disabled=true;try{const res=await aiChat('Product search engine. Return exactly 6 results as JSON array. Each: {title, platform, price, condition}. ONLY valid JSON array.',`Search: ${q}`);if(res){let items=[];try{items=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{}if(items.length){grid.innerHTML=items.map(i=>`<div class="glass-card p-4"><div class="w-full h-20 rounded-lg mb-3 flex items-center justify-center text-2xl" style="background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(155,89,182,0.08))">📦</div><h4 class="text-sm font-semibold mb-1">${escapeHtml(i.title||'Item')}</h4><div class="flex items-center justify-between text-xs text-jtext-400 mb-2"><span>${escapeHtml(i.platform||'eBay')}</span><span class="px-2 py-0.5 rounded-full" style="background:rgba(212,175,55,0.06)">${escapeHtml(i.condition||'Used')}</span></div><div class="text-lg font-bold text-jgold-400 tabular-nums">$${i.price||0}</div></div>`).join('')}else grid.innerHTML='<div class="col-span-full text-center text-sm text-jtext-600 p-6">No results</div>'}else grid.innerHTML='<div class="col-span-full text-center text-sm text-jtext-600 p-6">Requires AI connection</div>'}catch(e){grid.innerHTML='<div class="col-span-full text-center text-sm text-jred-400 p-6">Search failed</div>'}finally{this.disabled=false}});
+    document.getElementById('universal-search-input').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('universal-search-btn').click()});
+
+    // Vehicle Checker
+    document.getElementById('check-vehicle-btn').addEventListener('click',async function(){const model=document.getElementById('vehicle-model').value.trim();if(!model){showToast('Enter a model','error');return}const out=document.getElementById('vehicle-results');out.innerHTML='<div class="flex items-center gap-2"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Analyzing...</span></div>';this.disabled=true;try{const res=await aiChat('Vehicle valuation. JSON: {tradeLow,tradeHigh,privateLow,privateHigh,dealerLow,dealerHigh}. ONLY valid JSON.',`${document.getElementById('vehicle-year').value} ${document.getElementById('vehicle-make').value} ${model}, ${document.getElementById('vehicle-miles').value||50000} mi, ${document.getElementById('vehicle-cond').value}`);if(res){let d={};try{d=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{d={tradeLow:15000,tradeHigh:20000,privateLow:19000,privateHigh:25000,dealerLow:23000,dealerHigh:28000}}out.innerHTML=`<div class="space-y-4"><div class="text-center p-4 rounded-xl" style="background:rgba(0,230,118,0.05)"><div class="text-xs text-jtext-400 uppercase mb-1">Private Party Value</div><div class="text-2xl font-extrabold text-jgreen-400 tabular-nums">$${(d.privateLow||0).toLocaleString()} — $${(d.privateHigh||0).toLocaleString()}</div></div><div class="grid grid-cols-2 gap-3"><div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Trade-In</div><div class="text-sm font-bold tabular-nums">$${(d.tradeLow||0).toLocaleString()} — $${(d.tradeHigh||0).toLocaleString()}</div></div><div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Dealer</div><div class="text-sm font-bold tabular-nums">$${(d.dealerLow||0).toLocaleString()} — $${(d.dealerHigh||0).toLocaleString()}</div></div></div></div>`}else out.innerHTML='<p class="text-sm text-jtext-600 text-center">Requires AI</p>'}catch(e){out.innerHTML='<p class="text-sm text-jred-400 text-center">Failed</p>'}finally{this.disabled=false}});
+
+    // Phone Checker
+    document.getElementById('check-phone-btn').addEventListener('click',async function(){const model=document.getElementById('phone-model').value.trim();if(!model){showToast('Enter a model','error');return}const out=document.getElementById('phone-results');out.innerHTML='<div class="flex items-center gap-2"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Checking...</span></div>';this.disabled=true;try{const res=await aiChat('Phone valuation. JSON: {tradeIn,resaleEbay,resaleSwappa,bestOffer,bestPlatform}. ONLY valid JSON.',`${document.getElementById('phone-brand').value} ${model}, ${document.getElementById('phone-storage').value}, ${document.getElementById('phone-cond').value}`);if(res){let d={};try{d=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{d={tradeIn:300,resaleEbay:450,resaleSwappa:420,bestOffer:450,bestPlatform:'eBay'}}out.innerHTML=`<div class="space-y-3"><div class="text-center p-4 rounded-xl" style="background:rgba(0,230,118,0.05)"><div class="text-xs text-jtext-400 mb-1">Best Resale</div><div class="text-2xl font-extrabold text-jgreen-400 tabular-nums">$${d.bestOffer||0}</div><div class="text-xs text-jtext-400">on ${escapeHtml(d.bestPlatform||'eBay')}</div></div><div class="space-y-2 text-sm"><div class="flex justify-between p-2 rounded-lg" style="background:rgba(212,175,55,0.04)"><span class="text-jtext-400">eBay</span><span class="font-bold tabular-nums">$${d.resaleEbay||0}</span></div><div class="flex justify-between p-2 rounded-lg" style="background:rgba(212,175,55,0.04)"><span class="text-jtext-400">Swappa</span><span class="font-bold tabular-nums">$${d.resaleSwappa||0}</span></div><div class="flex justify-between p-2 rounded-lg" style="background:rgba(212,175,55,0.04)"><span class="text-jtext-400">Trade-In</span><span class="font-bold tabular-nums">$${d.tradeIn||0}</span></div></div></div>`}else out.innerHTML='<p class="text-sm text-jtext-600 text-center">Requires AI</p>'}catch(e){out.innerHTML='<p class="text-sm text-jred-400 text-center">Failed</p>'}finally{this.disabled=false}});
+
+    // Compare Prices
+    document.getElementById('compare-btn').addEventListener('click',async function(){const q=document.getElementById('compare-input').value.trim();if(!q){showToast('Enter a product','error');return}const out=document.getElementById('compare-output');out.innerHTML='<div class="flex items-center justify-center gap-2 py-8"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Comparing...</span></div>';this.disabled=true;try{const res=await aiChat('Price comparison. JSON: {item,eBay,Amazon,Facebook,Poshmark,Mercari,bestPlatform,bestPrice}. ONLY valid JSON.',`Compare: ${q}`);if(res){let d={};try{d=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{d={item:q,eBay:199,Amazon:219,Facebook:180,Poshmark:195,Mercari:189,bestPlatform:'Facebook',bestPrice:180}}const plats=[{n:'eBay',p:d.eBay,c:'#e53238'},{n:'Amazon',p:d.Amazon,c:'#ff9900'},{n:'Facebook',p:d.Facebook,c:'#1877f2'},{n:'Poshmark',p:d.Poshmark,c:'#c13584'},{n:'Mercari',p:d.Mercari,c:'#4dc0b5'}];const prices=plats.map(x=>Number(x.p)||Infinity);const min=Math.min(...prices);out.innerHTML=`<h3 class="text-base font-bold mb-4 text-center">${escapeHtml(d.item||q)}</h3><div class="grid grid-cols-2 md:grid-cols-5 gap-3">${plats.map(p=>{const pv=Number(p.p)||0;return`<div class="p-4 rounded-xl text-center ${pv===min&&pv>0?'glow-gold':''}" style="background:rgba(212,175,55,0.04)"><div class="text-xs font-semibold mb-1" style="color:${p.c}">${p.n}</div><div class="text-lg font-extrabold tabular-nums ${pv===min&&pv>0?'text-jgreen-400':''}">$${pv}</div>${pv===min&&pv>0?'<div class="text-xs text-jgreen-400 mt-1">Best!</div>':''}</div>`}).join('')}</div>`}else out.innerHTML='<p class="text-sm text-jtext-600 text-center py-8">Requires AI</p>'}catch(e){out.innerHTML='<p class="text-sm text-jred-400 text-center py-8">Failed</p>'}finally{this.disabled=false}});
+    document.getElementById('compare-input').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('compare-btn').click()});
+
+    // Deal Checker
+    document.getElementById('check-deal-btn').addEventListener('click',async function(){const item=document.getElementById('deal-item').value.trim(),price=document.getElementById('deal-price').value;if(!item){showToast('Enter item name','error');return}const out=document.getElementById('deal-output');out.innerHTML='<div class="flex items-center gap-2"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Checking...</span></div>';this.disabled=true;try{const res=await aiChat('Deal checker. JSON: {score,verdict,marketAvg,resaleProfit,reasoning}. ONLY valid JSON.',`Item: ${item}, $${price||0}`);if(res){let d={};try{d=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{d={score:72,verdict:'GOOD DEAL',marketAvg:350,resaleProfit:80,reasoning:'Below market average.'}}const score=Number(d.score)||0;out.innerHTML=`<div class="glass-card-static p-6 text-center"><div class="text-4xl mb-2">${score>=75?'✅':score>=50?'🤔':'❌'}</div><div class="text-xl font-extrabold ${score>=75?'text-jgreen-400':score>=50?'text-jgold-400':'text-jred-400'} mb-2">${escapeHtml(d.verdict||'CHECK')}</div><div class="text-sm text-jtext-400 mb-4">${escapeHtml(d.reasoning||'')}</div><div class="grid grid-cols-3 gap-3"><div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Score</div><div class="text-lg font-bold tabular-nums">${score}/100</div></div><div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Market Avg</div><div class="text-lg font-bold tabular-nums">$${d.marketAvg||0}</div></div><div class="p-3 rounded-xl" style="background:rgba(0,230,118,0.05)"><div class="text-xs text-jtext-400 mb-1">Profit</div><div class="text-lg font-bold text-jgreen-400 tabular-nums">$${d.resaleProfit||0}</div></div></div></div>`}else out.innerHTML='<p class="text-sm text-jtext-600">Requires AI</p>'}catch(e){out.innerHTML='<p class="text-sm text-jred-400">Failed</p>'}finally{this.disabled=false}});
+
+    // UPC Lookup
+    document.getElementById('upc-lookup-btn').addEventListener('click',async function(){const upc=document.getElementById('upc-input').value.trim();if(!upc){showToast('Enter a UPC','error');return}const out=document.getElementById('upc-results');out.innerHTML='<div class="glass-card-static p-6 flex items-center gap-2"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Looking up...</span></div>';this.disabled=true;try{const res=await aiChat('Product database. UPC→JSON: {productName,brand,category,msrp,ebayAvg,amazonPrice,recommendedResale}. ONLY valid JSON.',`UPC: ${upc}`);if(res){let d={};try{d=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{d={productName:'Product',brand:'Brand',category:'General',msrp:50,ebayAvg:35,amazonPrice:42,recommendedResale:39}}out.innerHTML=`<div class="glass-card-static p-6"><h3 class="text-base font-bold mb-2">${escapeHtml(d.productName||'Product')}</h3><div class="text-xs text-jtext-400 mb-4">${escapeHtml(d.brand||'')} · ${escapeHtml(d.category||'')}</div><div class="grid grid-cols-2 md:grid-cols-4 gap-3"><div class="p-3 rounded-xl text-center" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">MSRP</div><div class="text-sm font-bold tabular-nums">$${d.msrp||0}</div></div><div class="p-3 rounded-xl text-center" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">eBay Avg</div><div class="text-sm font-bold text-jgold-400 tabular-nums">$${d.ebayAvg||0}</div></div><div class="p-3 rounded-xl text-center" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Amazon</div><div class="text-sm font-bold text-jorange-400 tabular-nums">$${d.amazonPrice||0}</div></div><div class="p-3 rounded-xl text-center" style="background:rgba(0,230,118,0.05)"><div class="text-xs text-jtext-400 mb-1">Resale</div><div class="text-sm font-bold text-jgreen-400 tabular-nums">$${d.recommendedResale||0}</div></div></div></div>`}}catch(e){out.innerHTML='<div class="glass-card-static p-6 text-center text-sm text-jred-400">Lookup failed</div>'}finally{this.disabled=false}});
+    document.getElementById('upc-input').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('upc-lookup-btn').click()});
+
+    // Receipt Scanner
+    document.getElementById('scan-receipt-btn').addEventListener('click',async function(){const input=document.getElementById('receipt-input').value.trim();if(!input){showToast('Enter receipt items','error');return}const out=document.getElementById('receipt-results');out.innerHTML='<div class="glass-card-static p-6 flex items-center gap-2"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Analyzing...</span></div>';this.disabled=true;try{const res=await aiChat('Receipt AI. Parse items→JSON array: [{item,pricePaid,marketValue,profitable}]. ONLY valid JSON array.',input);if(res){let items=[];try{items=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{}if(items.length){const total=items.reduce((s,i)=>s+(Number(i.pricePaid)||0),0);const market=items.reduce((s,i)=>s+(Number(i.marketValue)||0),0);out.innerHTML=`<div class="glass-card-static p-6"><h3 class="text-sm font-semibold mb-4">Receipt Analysis</h3><div class="overflow-x-auto mb-4"><table class="w-full text-sm" style="min-width:400px"><thead><tr class="text-left text-xs text-jtext-600 uppercase" style="border-bottom:1px solid rgba(212,175,55,0.08)"><th class="py-2 px-2">Item</th><th class="py-2 px-2">Paid</th><th class="py-2 px-2">Market</th><th class="py-2 px-2">Status</th></tr></thead><tbody>${items.map(i=>`<tr style="border-bottom:1px solid rgba(212,175,55,0.04)"><td class="py-2 px-2">${escapeHtml(i.item||'')}</td><td class="py-2 px-2 tabular-nums">$${Number(i.pricePaid)||0}</td><td class="py-2 px-2 tabular-nums ${(Number(i.marketValue)||0)>(Number(i.pricePaid)||0)?'text-jgreen-400':'text-jred-400'}">$${Number(i.marketValue)||0}</td><td class="py-2 px-2"><span class="text-xs px-2 py-0.5 rounded-full ${i.profitable?'status-active':''}" style="${i.profitable?'':'background:rgba(244,67,54,0.15);color:#f44336'}">${i.profitable?'Profitable':'Skip'}</span></td></tr>`).join('')}</tbody></table></div><div class="grid grid-cols-3 gap-3"><div class="p-3 rounded-xl text-center" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Paid</div><div class="text-sm font-bold tabular-nums">$${total.toFixed(2)}</div></div><div class="p-3 rounded-xl text-center" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Market</div><div class="text-sm font-bold text-jgold-400 tabular-nums">$${market.toFixed(2)}</div></div><div class="p-3 rounded-xl text-center" style="background:rgba(0,230,118,0.05)"><div class="text-xs text-jtext-400 mb-1">Profit</div><div class="text-sm font-bold text-jgreen-400 tabular-nums">$${(market-total).toFixed(2)}</div></div></div></div>`}}}catch(e){out.innerHTML='<div class="glass-card-static p-6 text-center text-sm text-jred-400">Analysis failed</div>'}finally{this.disabled=false}});
+
+    // Appraisal
+    document.getElementById('appraisal-btn').addEventListener('click',async function(){const desc=document.getElementById('appraisal-desc').value.trim(),cat=document.getElementById('appraisal-cat').value;if(!desc){showToast('Enter description','error');return}const out=document.getElementById('appraisal-output');out.innerHTML='<div class="glass-card-static p-6 mt-4 flex items-center gap-2"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Appraising...</span></div>';this.disabled=true;try{const res=await aiChat('Appraiser. JSON: {valueLow,valueHigh,notes,recommendedPlatform}. ONLY valid JSON.',`Category: ${cat}. Item: ${desc}`);if(res){let d={};try{d=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{d={valueLow:50,valueHigh:150,notes:'Typical value.',recommendedPlatform:'eBay'}}out.innerHTML=`<div class="glass-card-static p-6 mt-4"><div class="text-center mb-4"><div class="text-xs text-jtext-400 uppercase mb-1">Estimated Value</div><div class="text-2xl font-extrabold text-jgreen-400 tabular-nums">$${d.valueLow||0} — $${d.valueHigh||0}</div></div><div class="text-sm text-jtext-400">${escapeHtml(d.notes||'')}</div><div class="text-sm text-jtext-400 mt-2"><strong class="text-jtext-100">Best platform:</strong> ${escapeHtml(d.recommendedPlatform||'eBay')}</div></div>`}}catch(e){out.innerHTML='<div class="glass-card-static p-6 mt-4 text-center text-sm text-jred-400">Appraisal failed</div>'}finally{this.disabled=false}});
+
+    // ===== CHAT WIDGET =====
+    let chatOpen=false;
+    const chatHistory=[{role:'system',content:'You are JROC Bot, the AI assistant for JROC AI Sellers & Resellers Hub. Help sellers with pricing, listings, marketplace strategies, and platform questions. Be concise, helpful, and use occasional emoji. The user\'s name is Jesse, located in Prospect Park, PA.'}];
+    const chatMsgs=document.getElementById('chat-messages');
+    function addChatMsg(role,text){const d=document.createElement('div');d.className=`chat-msg ${role}`;d.textContent=text;chatMsgs.appendChild(d);chatMsgs.scrollTop=chatMsgs.scrollHeight}
+    document.getElementById('chat-fab').addEventListener('click',()=>{chatOpen=!chatOpen;document.getElementById('chat-panel').classList.toggle('open',chatOpen)});
+    document.getElementById('chat-close-btn').addEventListener('click',()=>{chatOpen=false;document.getElementById('chat-panel').classList.remove('open')});
+    let chatSending=false;
+    async function sendChatMsg(text){if(!text.trim()||chatSending)return;chatSending=true;addChatMsg('user',text);chatHistory.push({role:'user',content:text});const typing=document.createElement('div');typing.className='chat-msg bot';typing.innerHTML='<div class="ai-loading"><span></span><span></span><span></span></div>';chatMsgs.appendChild(typing);chatMsgs.scrollTop=chatMsgs.scrollHeight;try{if(window.AppSDK&&window.AppSDK.ai&&window.AppSDK.ai.chat){const res=await AppSDK.ai.chat({messages:chatHistory});chatHistory.push({role:'assistant',content:res.content});typing.remove();addChatMsg('bot',res.content)}else{typing.remove();addChatMsg('bot','I\'m here to help!')}}catch(e){typing.remove();addChatMsg('bot','Something went wrong. Try again!')}finally{chatSending=false}}
+    document.getElementById('chat-send-btn').addEventListener('click',()=>{const inp=document.getElementById('chat-input');sendChatMsg(inp.value);inp.value=''});
+    document.getElementById('chat-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const inp=document.getElementById('chat-input');sendChatMsg(inp.value);inp.value=''}});
+
+    // ===== GENERIC MODAL =====
+    document.getElementById('generic-modal').addEventListener('click',function(e){if(e.target===this)this.classList.add('hidden')});
+
+    // ========================================================================
+    // FEATURE 1: TAX & P&L REPORTS
+    // ========================================================================
+    let currentTaxTab='overview';
+    const EXPENSE_CATS=['Shipping Supplies','Platform Fees','Marketing','Software/Apps','Home Office','Mileage','Professional Services','Equipment','Other'];
+    const EXPENSE_COLORS={'Shipping Supplies':'#3b82f6','Platform Fees':'#f59e0b','Marketing':'#ec4899','Software/Apps':'#8b5cf6','Home Office':'#10b981','Mileage':'#f97316','Professional Services':'#06b6d4','Equipment':'#ef4444','Other':'#6b7280'};
+
+    document.getElementById('tax-tabs').addEventListener('click',e=>{const btn=e.target.closest('.tab-filter');if(!btn)return;document.querySelectorAll('#tax-tabs .tab-filter').forEach(t=>t.classList.remove('active'));btn.classList.add('active');currentTaxTab=btn.dataset.ttab;renderTaxTab(currentTaxTab)});
+
+    async function renderTaxTab(tab){
+      const c=document.getElementById('tax-content');
+      const flips=await dbList(COLLECTIONS.flips);
+      const expenses=await dbList(COLLECTIONS.expenses);
+      const totalRev=flips.reduce((s,f)=>s+(Number(f.sellPrice)||0),0);
+      const totalCOGS=flips.reduce((s,f)=>s+(Number(f.buyPrice)||0),0);
+      const grossProfit=totalRev-totalCOGS;
+      const totalExp=expenses.reduce((s,e)=>s+(Number(e.amount)||0),0);
+      const netProfit=grossProfit-totalExp;
+
+      if(tab==='overview'){
+        const seTax=(netProfit>0?netProfit*0.153:0);const fedTax=(netProfit>0?netProfit*0.22:0);const totalTax=seTax+fedTax;
+        const months=Array(12).fill(0);const expMonths=Array(12).fill(0);
+        flips.forEach(f=>{if(f.createdAt){const m=new Date(f.createdAt).getMonth();months[m]+=(Number(f.sellPrice)||0)}});
+        expenses.forEach(e=>{if(e.date){const m=new Date(e.date).getMonth();expMonths[m]+=(Number(e.amount)||0)}});
+        const maxVal=Math.max(...months,1);
+        const barChart=`<svg viewBox="0 0 600 200" class="w-full" style="max-height:220px"><rect width="600" height="200" fill="rgba(212,175,55,0.02)" rx="8"/>
+        ${months.map((v,i)=>{const bh=(v/maxVal)*150;const eh=(expMonths[i]/maxVal)*150;const x=20+i*47;return`<rect x="${x}" y="${200-bh}" width="18" height="${bh}" fill="rgba(212,175,55,0.6)" rx="3" class="bar-anim" style="animation-delay:${i*0.05}s"/><rect x="${x+20}" y="${200-eh}" width="18" height="${eh}" fill="rgba(244,67,54,0.4)" rx="3" class="bar-anim" style="animation-delay:${i*0.05+0.1}s"/><text x="${x+18}" y="198" text-anchor="middle" fill="#5a5466" font-size="9" font-family="Inter">${['J','F','M','A','M','J','J','A','S','O','N','D'][i]}</text>`}).join('')}</svg>`;
+
+        c.innerHTML=`
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Total Revenue</div><div class="text-lg font-extrabold text-jgreen-400 tabular-nums">$${totalRev.toLocaleString()}</div></div>
+          <div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Total COGS</div><div class="text-lg font-extrabold text-jorange-400 tabular-nums">$${totalCOGS.toLocaleString()}</div></div>
+          <div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Gross Profit</div><div class="text-lg font-extrabold text-jgold-400 tabular-nums">$${grossProfit.toLocaleString()}</div></div>
+          <div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Net Profit</div><div class="text-lg font-extrabold ${netProfit>=0?'text-jgreen-400':'text-jred-400'} tabular-nums">$${netProfit.toLocaleString()}</div></div>
+        </div>
+        <div class="glass-card-static p-5 mb-6"><h3 class="text-sm font-semibold mb-3">Monthly P&L</h3><div class="flex items-center gap-4 text-xs text-jtext-400 mb-2"><span class="flex items-center gap-1"><span class="w-3 h-3 rounded" style="background:rgba(212,175,55,0.6)"></span>Revenue</span><span class="flex items-center gap-1"><span class="w-3 h-3 rounded" style="background:rgba(244,67,54,0.4)"></span>Expenses</span></div>${barChart}</div>
+        <div class="glass-card-static p-5 mb-6 glow-gold" style="border-color:rgba(212,175,55,0.25)">
+          <h3 class="text-sm font-semibold mb-3">Estimated Tax</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+            <div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Self-Employment Tax (15.3%)</div><div class="text-base font-bold tabular-nums">$${seTax.toFixed(2)}</div></div>
+            <div class="p-3 rounded-xl" style="background:rgba(212,175,55,0.04)"><div class="text-xs text-jtext-400 mb-1">Federal Income Tax (22%)</div><div class="text-base font-bold tabular-nums">$${fedTax.toFixed(2)}</div></div>
+            <div class="p-3 rounded-xl" style="background:rgba(0,230,118,0.05)"><div class="text-xs text-jtext-400 mb-1">Total Estimated Tax Due</div><div class="text-xl font-extrabold text-jgold-400 tabular-nums">$${totalTax.toFixed(2)}</div></div>
+          </div>
+          <div class="p-3 rounded-xl border text-xs text-jgold-400" style="border-color:rgba(212,175,55,0.3);background:rgba(212,175,55,0.04)">💡 Tip: Set aside 30% of your profits for taxes throughout the year.</div>
+          <p class="text-[10px] text-jtext-600 mt-2">This is an estimate. Consult a tax professional for filing.</p>
+        </div>`;
+      } else if(tab==='pnl'){
+        const grossMargin=totalRev>0?((grossProfit/totalRev)*100).toFixed(1):0;
+        const netMargin=totalRev>0?((netProfit/totalRev)*100).toFixed(1):0;
+        const expByCat={};expenses.forEach(e=>{expByCat[e.category||'Other']=(expByCat[e.category||'Other']||0)+(Number(e.amount)||0)});
+        c.innerHTML=`
+        <div class="glass-card-static p-6 mb-6" style="font-family:monospace">
+          <div class="text-center mb-4"><h3 class="text-base font-bold">JROC AI — Profit & Loss Statement</h3><p class="text-xs text-jtext-400">Period: Full Year 2026</p></div>
+          <div class="pnl-row header"><span>REVENUE</span><span></span></div>
+          <div class="pnl-row"><span class="text-jtext-400 pl-4">Gross Sales</span><span class="tabular-nums">$${totalRev.toLocaleString()}</span></div>
+          <div class="pnl-row subtotal"><span>Net Revenue</span><span class="tabular-nums font-bold">$${totalRev.toLocaleString()}</span></div>
+          <div class="pnl-row header mt-4"><span>COST OF GOODS SOLD</span><span></span></div>
+          <div class="pnl-row"><span class="text-jtext-400 pl-4">Inventory Purchased</span><span class="tabular-nums">$${totalCOGS.toLocaleString()}</span></div>
+          <div class="pnl-row subtotal"><span>Total COGS</span><span class="tabular-nums font-bold">$${totalCOGS.toLocaleString()}</span></div>
+          <div class="pnl-row total" style="border-top-color:rgba(0,230,118,0.3)"><span class="text-jgreen-400">GROSS PROFIT</span><span class="text-jgreen-400 tabular-nums">$${grossProfit.toLocaleString()}</span></div>
+          <div class="pnl-row"><span class="text-jtext-400 pl-4">Gross Margin</span><span class="tabular-nums">${grossMargin}%</span></div>
+          <div class="pnl-row header mt-4"><span>OPERATING EXPENSES</span><span></span></div>
+          ${Object.entries(expByCat).map(([k,v])=>`<div class="pnl-row"><span class="text-jtext-400 pl-4">${escapeHtml(k)}</span><span class="tabular-nums">$${v.toFixed(2)}</span></div>`).join('')}
+          ${totalExp===0?'<div class="pnl-row"><span class="text-jtext-600 pl-4 italic">No expenses logged</span><span>$0</span></div>':''}
+          <div class="pnl-row subtotal"><span>Total Operating Expenses</span><span class="tabular-nums font-bold">$${totalExp.toFixed(2)}</span></div>
+          <div class="pnl-row total"><span class="${netProfit>=0?'text-jgreen-400':'text-jred-400'}">NET PROFIT</span><span class="${netProfit>=0?'text-jgreen-400':'text-jred-400'} tabular-nums">$${netProfit.toLocaleString()}</span></div>
+          <div class="pnl-row"><span class="text-jtext-400 pl-4">Net Margin</span><span class="tabular-nums">${netMargin}%</span></div>
+        </div>
+        <div class="flex gap-3 flex-wrap mb-6 no-print">
+          <button class="gradient-btn px-4 py-2 text-sm" id="pnl-ai-btn"><span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> AI Analysis</span></button>
+          <button class="px-4 py-2 text-sm rounded-xl border border-jgold-400/30 text-jgold-400 hover:bg-jgold-100 font-semibold" id="pnl-print-btn"><span class="flex items-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i> Print</span></button>
+        </div>
+        <div id="pnl-ai-output"></div>`;
+        RI();
+        document.getElementById('pnl-print-btn').addEventListener('click',()=>window.print());
+        document.getElementById('pnl-ai-btn').addEventListener('click',async function(){this.disabled=true;const out=document.getElementById('pnl-ai-output');out.innerHTML='<div class="flex items-center gap-2 p-4"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Generating analysis...</span></div>';try{const res=await aiChat('You are a business analyst for a reselling business. Provide a 3-paragraph analysis with recommendations based on the P&L data provided. Be specific and actionable.',`Revenue: $${totalRev}, COGS: $${totalCOGS}, Gross Profit: $${grossProfit}, Expenses: $${totalExp}, Net Profit: $${netProfit}, Flips: ${flips.length}`);if(res)out.innerHTML=`<div class="glass-card-static p-5"><h3 class="text-sm font-bold mb-3 gradient-text">AI Business Analysis</h3><p class="text-sm text-jtext-400 whitespace-pre-line">${escapeHtml(res)}</p></div>`;else out.innerHTML=''}catch(e){out.innerHTML='<p class="text-sm text-jred-400">Analysis failed</p>'}finally{this.disabled=false}});
+      } else if(tab==='expenses'){
+        c.innerHTML=`
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Total Expenses (2026)</div><div class="text-xl font-extrabold text-jgold-400 tabular-nums">$${totalExp.toFixed(2)}</div></div>
+          <div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Deductible Amount</div><div class="text-xl font-extrabold text-jgreen-400 tabular-nums">$${totalExp.toFixed(2)}</div></div>
+          <div class="glass-card p-4 stat-card"><div class="text-xs text-jtext-400 mb-1">Tax Savings (~30%)</div><div class="text-xl font-extrabold text-jpurple-400 tabular-nums">$${(totalExp*0.3).toFixed(2)}</div></div>
+        </div>
+        <div class="glass-card-static p-5 mb-6 no-print">
+          <div class="flex items-center justify-between mb-4"><h3 class="text-sm font-bold">Add Expense</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
+            <div><label class="text-xs text-jtext-400 font-medium block mb-1">Date</label><input type="date" id="exp-date" /></div>
+            <div><label class="text-xs text-jtext-400 font-medium block mb-1">Description</label><input type="text" id="exp-desc" placeholder="Shipping tape, boxes..." /></div>
+            <div><label class="text-xs text-jtext-400 font-medium block mb-1">Amount ($)</label><input type="number" id="exp-amount" placeholder="0" /></div>
+            <div><label class="text-xs text-jtext-400 font-medium block mb-1">Category</label><select id="exp-cat">${EXPENSE_CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+          </div>
+          <button class="gradient-btn px-4 py-2 text-sm" id="save-exp-btn"><span class="flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Save Expense</span></button>
+        </div>
+        <div class="glass-card-static p-5 mb-6" id="exp-table-wrap">
+          ${expenses.length?`<div class="overflow-x-auto"><table class="w-full text-sm" style="min-width:500px"><thead><tr class="text-left text-xs text-jtext-600 uppercase" style="border-bottom:1px solid rgba(212,175,55,0.1)"><th class="py-2 px-3">Date</th><th class="py-2 px-3">Description</th><th class="py-2 px-3">Category</th><th class="py-2 px-3">Amount</th><th class="py-2 px-3"></th></tr></thead><tbody>${expenses.map(e=>`<tr style="border-bottom:1px solid rgba(212,175,55,0.04)"><td class="py-2 px-3 text-xs">${escapeHtml(e.date||'—')}</td><td class="py-2 px-3">${escapeHtml(e.description||'—')}</td><td class="py-2 px-3"><span class="text-xs px-2 py-0.5 rounded-full" style="background:${EXPENSE_COLORS[e.category]||'#6b7280'}20;color:${EXPENSE_COLORS[e.category]||'#6b7280'}">${escapeHtml(e.category||'Other')}</span></td><td class="py-2 px-3 tabular-nums font-bold">$${Number(e.amount||0).toFixed(2)}</td><td class="py-2 px-3"><button class="text-xs text-jred-400 hover:underline del-exp-btn" data-eid="${e._id}">Del</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty-state"><div class="text-3xl mb-2">🧾</div><h3 class="text-base font-bold mb-1">No expenses logged</h3><p class="text-sm text-jtext-400">Start tracking to reduce your tax bill.</p></div>`}
+        </div>
+        <button class="px-4 py-2 text-sm rounded-xl border border-jgold-400/30 text-jgold-400 hover:bg-jgold-100 font-semibold no-print" id="exp-ai-tips-btn"><span class="flex items-center gap-2"><i data-lucide="lightbulb" class="w-4 h-4"></i> AI Deduction Tips</span></button>
+        <div id="exp-ai-output" class="mt-4"></div>`;
+        RI();
+        document.getElementById('exp-date').value=new Date().toISOString().split('T')[0];
+        document.getElementById('save-exp-btn').addEventListener('click',async()=>{const desc=document.getElementById('exp-desc').value.trim();const amount=document.getElementById('exp-amount').value;if(!desc||!amount){showToast('Enter description and amount','error');return}await dbPush(COLLECTIONS.expenses,{date:document.getElementById('exp-date').value,description:desc,amount:Number(amount),category:document.getElementById('exp-cat').value});showToast('Expense saved!','success');renderTaxTab('expenses')});
+        document.querySelectorAll('.del-exp-btn').forEach(b=>{b.addEventListener('click',async()=>{if(confirm('Delete?')){await dbDel(COLLECTIONS.expenses,b.dataset.eid);showToast('Deleted','info');renderTaxTab('expenses')}})});
+        document.getElementById('exp-ai-tips-btn').addEventListener('click',async function(){this.disabled=true;const out=document.getElementById('exp-ai-output');out.innerHTML='<div class="flex items-center gap-2 p-4"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Getting tips...</span></div>';try{const cats=expenses.map(e=>e.category).filter(Boolean);const res=await aiChat('You are a tax advisor for resellers. Give personalized tax deduction suggestions based on their expense categories. Be specific.',`Expense categories: ${[...new Set(cats)].join(', ')||'None yet'}. Total expenses: $${totalExp}. Net profit: $${netProfit}`);if(res)out.innerHTML=`<div class="glass-card-static p-5"><h3 class="text-sm font-bold mb-3 gradient-text">AI Deduction Tips</h3><p class="text-sm text-jtext-400 whitespace-pre-line">${escapeHtml(res)}</p></div>`}catch(e){out.innerHTML='<p class="text-sm text-jred-400">Failed</p>'}finally{this.disabled=false}});
+      } else if(tab==='1099k'){
+        const platTotals={};flips.forEach(f=>{const p=f.platform||'Other';platTotals[p]=(platTotals[p]||0)+(Number(f.sellPrice)||0)});
+        const platList=['eBay','Amazon','Poshmark','Mercari','Facebook','StockX'];
+        c.innerHTML=`
+        <div class="glass-card-static p-4 mb-6" style="background:rgba(212,175,55,0.04);border-color:rgba(212,175,55,0.2)"><p class="text-sm text-jgold-400">The IRS requires payment processors to send a 1099-K when you receive $600+ in payments. Track your totals below.</p></div>
+        <div class="glass-card-static p-5 mb-6"><h3 class="text-sm font-semibold mb-4">Platform Tracking</h3>
+        <div class="overflow-x-auto"><table class="w-full text-sm" style="min-width:500px"><thead><tr class="text-left text-xs text-jtext-600 uppercase" style="border-bottom:1px solid rgba(212,175,55,0.1)"><th class="py-2 px-3">Platform</th><th class="py-2 px-3">Gross Receipts</th><th class="py-2 px-3">Threshold</th><th class="py-2 px-3">Status</th></tr></thead><tbody>${platList.map(p=>{const amt=platTotals[p]||0;const over=amt>=600;return`<tr style="border-bottom:1px solid rgba(212,175,55,0.04)"><td class="py-2 px-3 font-semibold">${p}</td><td class="py-2 px-3 tabular-nums">$${amt.toFixed(2)}</td><td class="py-2 px-3 tabular-nums text-jtext-400">$600</td><td class="py-2 px-3"><span class="text-xs px-2 py-0.5 rounded-full ${over?'':'status-active'}" style="${over?'background:rgba(244,67,54,0.15);color:#f44336':''}">${over?'Over Threshold':'Under'}</span></td></tr>`}).join('')}</tbody></table></div></div>
+        <div class="glass-card-static p-5 mb-6"><h3 class="text-sm font-semibold mb-4">Deductions Checklist for 1099-K Filers</h3>
+        <div class="space-y-2" id="deduction-checklist">
+          ${['Cost of goods sold (COGS)','Shipping costs','Platform fees (eBay final value fee, Amazon referral fee, etc.)','Packing supplies','Mileage to thrift stores / post office (67¢/mile)','Home office deduction','Software subscriptions (JROC AI subscription)','Professional services (accountant, legal)'].map((item,i)=>`<label class="flex items-center gap-3 p-2 rounded-lg cursor-pointer hover:bg-jgold-100"><input type="checkbox" class="accent-[#d4af37] w-4 h-4 flex-shrink-0" /><span class="text-sm text-jtext-400 flex-1">${item}</span></label>`).join('')}
+        </div></div>
+        <button class="gradient-btn px-4 py-2 text-sm" id="gen-1099k-btn"><span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Generate 1099-K Summary</span></button>
+        <div id="k1099-output" class="mt-4"></div>`;
+        RI();
+        document.getElementById('gen-1099k-btn').addEventListener('click',async function(){this.disabled=true;const out=document.getElementById('k1099-output');out.innerHTML='<div class="flex items-center gap-2 p-4"><div class="ai-loading"><span></span><span></span><span></span></div><span class="text-sm text-jtext-400">Generating...</span></div>';try{const res=await aiChat('1099-K tax summary writer for resellers. Provide a formatted summary with action steps.',`Platform totals: ${JSON.stringify(platTotals)}. Net profit: $${netProfit}. COGS: $${totalCOGS}. Expenses: $${totalExp}.`);if(res)out.innerHTML=`<div class="glass-card-static p-5"><h3 class="text-sm font-bold mb-3 gradient-text">1099-K Summary</h3><p class="text-sm text-jtext-400 whitespace-pre-line">${escapeHtml(res)}</p></div>`}catch(e){out.innerHTML='<p class="text-sm text-jred-400">Failed</p>'}finally{this.disabled=false}});
+      } else if(tab==='export'){
+        c.innerHTML=`
+        <div class="glass-card-static p-6 mb-6">
+          <h3 class="text-sm font-semibold mb-4">Export Your Data</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button class="glass-card p-4 text-center cursor-pointer hover:border-jgold-400/40" id="export-print-btn"><div class="text-2xl mb-2">📄</div><div class="text-sm font-bold">Print PDF</div><div class="text-xs text-jtext-400">Opens browser print dialog</div></button>
+            <button class="glass-card p-4 text-center cursor-pointer hover:border-jgold-400/40" id="export-csv-btn"><div class="text-2xl mb-2">📊</div><div class="text-sm font-bold">Export CSV</div><div class="text-xs text-jtext-400">Download flip & expense data</div></button>
+            <button class="glass-card p-4 text-center cursor-pointer hover:border-jgold-400/40" id="export-copy-btn"><div class="text-2xl mb-2">📋</div><div class="text-sm font-bold">Copy to Clipboard</div><div class="text-xs text-jtext-400">Formatted text report</div></button>
+          </div>
+        </div>
+        <div class="glass-card-static p-6"><h3 class="text-sm font-semibold mb-4">Share with Accountant</h3><div id="accountant-summary" class="p-4 rounded-xl text-xs font-mono whitespace-pre-wrap" style="background:rgba(0,0,0,0.2);color:#8a8090;max-height:300px;overflow-y:auto"></div><button class="gradient-btn px-4 py-2 text-sm mt-3" id="copy-acct-btn">Copy Summary</button></div>`;
+        const summaryText=`JROC AI - Tax Summary\nDate: August 27, 2026\n${'='.repeat(40)}\nTotal Revenue: $${totalRev.toFixed(2)}\nCost of Goods Sold: $${totalCOGS.toFixed(2)}\nGross Profit: $${grossProfit.toFixed(2)}\nOperating Expenses: $${totalExp.toFixed(2)}\nNet Profit: $${netProfit.toFixed(2)}\n${'='.repeat(40)}\nTotal Flips: ${flips.length}\nTotal Expense Entries: ${expenses.length}`;
+        document.getElementById('accountant-summary').textContent=summaryText;
+        document.getElementById('export-print-btn').addEventListener('click',()=>window.print());
+        document.getElementById('export-csv-btn').addEventListener('click',async()=>{let csv='Type,Date,Description,Amount,Platform,Category\n';flips.forEach(f=>{csv+=`Flip,${f.createdAt||''},${(f.item||'').replace(/,/g,' ')},${f.sellPrice||0},${f.platform||''},Sale\n`});expenses.forEach(e=>{csv+=`Expense,${e.date||''},${(e.description||'').replace(/,/g,' ')},${e.amount||0},,${e.category||''}\n`});const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jroc-tax-data.csv';a.click();URL.revokeObjectURL(a.href);showToast('CSV downloaded!','success')});
+        document.getElementById('export-copy-btn').addEventListener('click',()=>{navigator.clipboard.writeText(summaryText).then(()=>showToast('Copied!','success')).catch(()=>showToast('Copy failed','error'))});
+        document.getElementById('copy-acct-btn').addEventListener('click',()=>{navigator.clipboard.writeText(summaryText).then(()=>showToast('Copied!','success')).catch(()=>showToast('Copy failed','error'))});
+      }
+      RI();
+    }
+
+    // ========================================================================
+    // FEATURE 2: VIDEO SCRIPTS
+    // ========================================================================
+    let selectedVidPlatform='TikTok';
+    let lastScriptData=null;
+    document.getElementById('vid-platform-tabs').addEventListener('click',e=>{const btn=e.target.closest('.tab-filter');if(!btn)return;document.querySelectorAll('#vid-platform-tabs .tab-filter').forEach(t=>t.classList.remove('active'));btn.classList.add('active');selectedVidPlatform=btn.dataset.vplat});
+
+    document.getElementById('gen-script-btn').addEventListener('click',async function(){
+      const product=document.getElementById('vid-product').value.trim();if(!product){showToast('Enter product name','error');return}
+      const price=document.getElementById('vid-price').value;const features=document.getElementById('vid-features').value.trim();const audience=document.getElementById('vid-audience').value;const style=document.getElementById('vid-style').value;const length=document.getElementById('vid-length').value;const cta=document.getElementById('vid-cta').value;
+      const out=document.getElementById('vid-output');
+      out.innerHTML='<div class="space-y-3"><div class="h-6 rounded bg-jgold-100 animate-pulse"></div><div class="h-4 rounded bg-jgold-100 animate-pulse w-3/4"></div><div class="h-20 rounded bg-jgold-100 animate-pulse"></div><div class="h-4 rounded bg-jgold-100 animate-pulse w-1/2"></div></div>';
+      this.disabled=true;
+      try{
+        const res=await aiChat(`You are a viral social media script writer specializing in reseller content. Write an engaging ${selectedVidPlatform} video script. Return JSON: {hook, mainContent, onScreenText (array of strings), callToAction, hashtags (array), recommendedAudio}. ONLY valid JSON.`,`Product: ${product}. Price: $${price||'TBD'}. Features: ${features||'N/A'}. Audience: ${audience}. Style: ${style}. Length: ${length}. CTA: ${cta}.`);
+        if(res){
+          let d={};try{d=JSON.parse(res.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim())}catch{d={hook:res.substring(0,100),mainContent:res,onScreenText:['Check this out!'],callToAction:cta,hashtags:['#reseller','#profit'],recommendedAudio:'Trending audio'}}
+          lastScriptData={...d,product,platform:selectedVidPlatform,style,length,price};
+          out.innerHTML=`
+          <div class="mb-4"><div class="flex items-center gap-2 mb-1"><span class="text-xs px-2 py-0.5 rounded-full" style="background:rgba(212,175,55,0.15);color:#d4af37">${escapeHtml(selectedVidPlatform)}</span><span class="text-xs text-jtext-400">${escapeHtml(style)} · ${escapeHtml(length)}</span></div><h3 class="text-base font-bold">${escapeHtml(product)}</h3></div>
+          <div class="script-section"><div class="script-section-title">🎣 Hook (First 3 Seconds)</div><p class="text-sm font-bold text-jgold-400">${escapeHtml(d.hook||'')}</p></div>
+          <div class="script-section"><div class="script-section-title">📢 Main Content</div><p class="text-sm text-jtext-400 whitespace-pre-line" id="script-main-text">${escapeHtml(d.mainContent||'')}</p></div>
+          ${d.onScreenText&&d.onScreenText.length?`<div class="script-section"><div class="script-section-title">💬 On-Screen Text</div><ul class="space-y-1">${(Array.isArray(d.onScreenText)?d.onScreenText:[d.onScreenText]).map(t=>`<li class="text-sm text-jtext-400 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-jgold-400 flex-shrink-0"></span>${escapeHtml(t)}</li>`).join('')}</ul></div>`:''}
+          <div class="script-section"><div class="script-section-title">🔚 Call to Action</div><p class="text-sm text-jtext-400">${escapeHtml(d.callToAction||cta)}</p></div>
+          ${d.hashtags&&d.hashtags.length?`<div class="script-section"><div class="script-section-title"># Hashtags</div><div class="flex flex-wrap gap-1">${(Array.isArray(d.hashtags)?d.hashtags:[d.hashtags]).map(h=>`<span class="text-xs px-2 py-0.5 rounded-full" style="background:rgba(212,175,55,0.15);color:#d4af37">${escapeHtml(h)}</span>`).join('')}</div></div>`:''}
+          ${d.recommendedAudio?`<div class="script-section"><div class="script-section-title">🎵 Recommended Audio</div><p class="text-sm text-jtext-400">${escapeHtml(d.recommendedAudio)}</p></div>`:''}
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button class="gradient-btn px-3 py-2 text-xs" id="copy-script-btn"><span class="flex items-center gap-1"><i data-lucide="clipboard" class="w-3 h-3"></i> Copy</span></button>
+            <button class="gradient-btn px-3 py-2 text-xs" id="save-script-btn"><span class="flex items-center gap-1"><i data-lucide="bookmark" class="w-3 h-3"></i> Save</span></button>
+            <button class="px-3 py-2 text-xs rounded-lg border border-jgold-400/30 text-jgold-400 hover:bg-jgold-100 font-semibold" id="regen-script-btn"><span class="flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Regenerate</span></button>
+            <button class="px-3 py-2 text-xs rounded-lg border border-jgold-400/30 text-jgold-400 hover:bg-jgold-100 font-semibold" id="export-script-btn"><span class="flex items-center gap-1"><i data-lucide="download" class="w-3 h-3"></i> Export .txt</span></button>
+          </div>`;
+          RI();
+          const fullScript=`${selectedVidPlatform} Script — ${product}\nStyle: ${style} | Length: ${length}\n\nHOOK:\n${d.hook||''}\n\nMAIN CONTENT:\n${d.mainContent||''}\n\nON-SCREEN TEXT:\n${(Array.isArray(d.onScreenText)?d.onScreenText:[]).join('\n')}\n\nCALL TO ACTION:\n${d.callToAction||cta}\n\nHASHTAGS:\n${(Array.isArray(d.hashtags)?d.hashtags:[]).join(' ')}\n\nRECOMMENDED AUDIO:\n${d.recommendedAudio||''}`;
+          document.getElementById('copy-script-btn').addEventListener('click',()=>{navigator.clipboard.writeText(fullScript).then(()=>showToast('Script copied!','success')).catch(()=>showToast('Copy failed','error'))});
+          document.getElementById('save-script-btn').addEventListener('click',async()=>{await dbPush(COLLECTIONS.scripts,{...lastScriptData,fullScript});showToast('Script saved!','success');renderSavedScripts()});
+          document.getElementById('regen-script-btn').addEventListener('click',()=>document.getElementById('gen-script-btn').click());
+          document.getElementById('export-script-btn').addEventListener('click',()=>{const blob=new Blob([fullScript],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`script-${product.replace(/\s+/g,'-').toLowerCase()}.txt`;a.click();URL.revokeObjectURL(a.href);showToast('Downloaded!','success')});
+        }
+      }catch(e){out.innerHTML='<div class="empty-state"><div class="text-3xl mb-2">⚠️</div><p class="text-sm text-jred-400">Script generation failed. Try again.</p></div>'}
+      finally{this.disabled=false}
+    });
+
+    async function renderSavedScripts(){
+      const scripts=await dbList(COLLECTIONS.scripts);const el=document.getElementById('saved-scripts-list');
+      if(!scripts.length){el.innerHTML='<div class="empty-state"><div class="text-3xl mb-2">📝</div><p class="text-sm text-jtext-400">No saved scripts yet. Generate your first script above ↑</p></div>';return}
+      el.innerHTML=`<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${scripts.reverse().map(s=>`<div class="glass-card p-4"><div class="flex items-center gap-2 mb-2"><span class="text-xs px-2 py-0.5 rounded-full" style="background:rgba(212,175,55,0.15);color:#d4af37">${escapeHtml(s.platform||'')}</span><span class="text-xs px-2 py-0.5 rounded-full" style="background:rgba(155,89,182,0.15);color:#9b59b6">${escapeHtml(s.style||'')}</span></div><h4 class="text-sm font-bold truncate">${escapeHtml(s.product||'Script')}</h4><p class="text-xs text-jtext-400 mt-1 line-clamp-2">${escapeHtml((s.hook||'').substring(0,80))}...</p><div class="flex gap-2 mt-3"><button class="text-xs text-jgold-400 hover:underline copy-saved-script" data-stext="${escapeHtml(s.fullScript||'')}">Copy</button><button class="text-xs text-jred-400 hover:underline del-script-btn" data-sid="${s._id}">Delete</button></div></div>`).join('')}</div><!--element content stripped-->
