@@ -1,0 +1,18 @@
+# JROC AI Resellers Hub
+
+A tactical, futuristic reseller platform built with AI-powered scanning, pricing, listing generation, and multi-marketplace upload preparation.
+
+## Features
+- Seller & Reseller Dashboards
+- AI Photo Scanner
+- Pricing Engine
+- Listing Generator
+- Marketplace Upload Prep
+- Tactical Neon UI
+
+## Deployment
+Hosted via GitHub Pages  
+Live URL: https://yourusername.github.io/jroc-resellers-hub
+
+## How to Use
+Open index.html in any browser or deploy via GitHub Pages.
